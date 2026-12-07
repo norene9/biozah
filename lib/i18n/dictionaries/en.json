@@ -4,7 +4,50 @@
     "overviewSub": "Products, collections and orders in one place.",
     "storeLink": "Store overview",
     "totalRevenue": "Total revenue",
-    "orders": "orders",
+    "orders": {
+      "changeStatus": "Change order status",
+      "changeStatusHint": "Updating will save to backend & trigger email alerts.",
+      "saveStatus": "Save Status",
+      "saving": "Saving…",
+      "customerShippingTitle": "Customer & Shipping Details",
+      "fullName": "Full Name",
+      "emailAddress": "Email Address",
+      "phoneNumber": "Phone Number",
+      "wilaya": "Wilaya",
+      "loadingWilayas": "Loading wilayas…",
+      "commune": "Commune",
+      "fullAddress": "Full Delivery Address",
+      "deliveryMethod": "Delivery Method",
+      "homeDelivery": "Home delivery",
+      "stopDeskPickup": "Stop desk / pickup",
+      "paymentMethod": "Payment Method",
+      "cashOnDelivery": "Cash on delivery",
+      "bankTransfer": "Bank transfer",
+      "updateOrderInfo": "Update Order Info",
+      "yourSelection": "Your selection",
+      "orderSummary": "Order summary",
+      "itemsSubtotal": "Items Subtotal",
+      "deliveryFee": "Delivery Fee",
+      "total": "Total",
+      "deleteOrder": "Delete Order",
+      "deleteConfirmTitle": "Delete this order?",
+      "deleteConfirmHint": "This cannot be undone.",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "deleting": "Deleting…",
+      "close": "Close",
+      "statusUpdateError": "Unable to update status.",
+      "infoUpdateError": "Unable to update order.",
+      "deleteError": "Unable to delete order.",
+      "zonesLoadError": "Unable to load delivery pricing zones.",
+      "statusLabels": {
+        "pending": "Pending",
+        "confirmed": "Confirmed",
+        "shipped": "Shipped",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled"
+      }
+    },
     "pendingOrders": "Pending orders",
     "actionNeeded": "Action needed",
     "allClear": "All clear",
@@ -60,53 +103,8 @@
     "settingsTitle": "Store settings.",
     "settingsSub": "Your account details and footer information.",
     "deliveryTitle": "Delivery zones.",
-    "deliverySub": "Set home and stop-desk prices for each wilaya.",
-    "deleteMessage": "Are you sure you want to delete",
-
-     "orders": {
-    "changeStatus": "Change order status",
-    "changeStatusHint": "Updating will save to backend & trigger email alerts.",
-    "saveStatus": "Save Status",
-    "saving": "Saving…",
-    "customerShippingTitle": "Customer & Shipping Details",
-    "fullName": "Full Name",
-    "emailAddress": "Email Address",
-    "phoneNumber": "Phone Number",
-    "wilaya": "Wilaya",
-    "loadingWilayas": "Loading wilayas…",
-    "commune": "Commune",
-    "fullAddress": "Full Delivery Address",
-    "deliveryMethod": "Delivery Method",
-    "homeDelivery": "Home delivery",
-    "stopDeskPickup": "Stop desk / pickup",
-    "paymentMethod": "Payment Method",
-    "cashOnDelivery": "Cash on delivery",
-    "bankTransfer": "Bank transfer",
-    "updateOrderInfo": "Update Order Info",
-    "yourSelection": "Your selection",
-    "orderSummary": "Order summary",
-    "itemsSubtotal": "Items Subtotal",
-    "deliveryFee": "Delivery Fee",
-    "total": "Total",
-    "deleteOrder": "Delete Order",
-    "deleteConfirmTitle": "Delete this order?",
-    "deleteConfirmHint": "This cannot be undone.",
-    "cancel": "Cancel",
-    "delete": "Delete",
-    "deleting": "Deleting…",
-    "close": "Close",
-    "statusUpdateError": "Unable to update status.",
-    "infoUpdateError": "Unable to update order.",
-    "deleteError": "Unable to delete order.",
-    "zonesLoadError": "Unable to load delivery pricing zones.",
-    "statusLabels": {
-      "pending": "Pending",
-      "confirmed": "Confirmed",
-      "shipped": "Shipped",
-      "delivered": "Delivered",
-      "cancelled": "Cancelled"
-    }
-  }
+    "deliverySub": "Set home and stop-desk prices for each wilaya, and manage checkpoint pickup places.",
+    "deleteMessage": "Are you sure you want to delete"
   },
   "forms": {
     "cancel": "Cancel",
@@ -204,7 +202,26 @@
     "statusUpdateError": "Unable to update status.",
     "orderUpdateError": "Unable to update order.",
     "orderDeleteError": "Unable to delete order.",
-    "dropImageHere": "Drop image here"
+    "dropImageHere": "Drop image here",
+    "checkpointsTitle": "Checkpoints",
+    "checkpointsSub": "Pickup places customers can choose at checkout, each with its own delivery price",
+    "checkpointName": "Place name",
+    "checkpointNamePlaceholder": "e.g. Bab Ezzouar – Ardis mall",
+    "gpsLink": "GPS link (optional)",
+    "gpsLinkPlaceholder": "https://maps.google.com/…",
+    "checkpointPrice": "Delivery price (DZD)",
+    "addCheckpoint": "Add checkpoint",
+    "adding": "Adding…",
+    "noCheckpoints": "No checkpoints yet. Add your first place above.",
+    "openMap": "Map",
+    "noMap": "No link",
+    "delete": "Delete",
+    "deleting": "Deleting…",
+    "deleteCheckpointConfirm": "Delete this checkpoint?",
+    "checkpointNameRequired": "Please enter a name for the checkpoint.",
+    "checkpointGpsInvalid": "The GPS link must start with http:// or https://",
+    "checkpointSaveError": "Unable to save the checkpoint.",
+    "checkpointDeleteError": "Unable to delete the checkpoint."
   },
   "shop": {
     "filters": "Filters & Categories",
@@ -321,7 +338,13 @@
     "items": "Items",
     "youSave": "You save",
     "delivery": "Delivery",
-    "total": "Total"
+    "total": "Total",
+    "checkpoint": "Checkpoint (pickup point)",
+    "checkpointLabel": "Checkpoint",
+    "chooseCheckpoint": "Please choose a checkpoint.",
+    "noCheckpoints": "No checkpoints available",
+    "viewOnMap": "Open in maps",
+    "checkpointHint": "You will collect your order at this place."
   },
   "home": {
     "heroTitle1": "Timeless beauty,",
@@ -330,9 +353,18 @@
     "exploreNow": "Explore now",
     "heroNote": "Quietly effective.",
     "features": [
-      { "title": "Gentle by design", "text": "Formulas made for everyday skin." },
-      { "title": "Natural ingredients", "text": "Simple, well-chosen actives." },
-      { "title": "Made to be used daily", "text": "Light textures that fit your routine." }
+      {
+        "title": "Gentle by design",
+        "text": "Formulas made for everyday skin."
+      },
+      {
+        "title": "Natural ingredients",
+        "text": "Simple, well-chosen actives."
+      },
+      {
+        "title": "Made to be used daily",
+        "text": "Light textures that fit your routine."
+      }
     ],
     "bestSelling": "Our best-selling skincare",
     "ourProducts": "Our products",
@@ -384,6 +416,26 @@
       "shipped": "Shipped",
       "delivered": "Delivered",
       "cancelled": "Cancelled"
-    }
+    },
+    "checkpoint": "Checkpoint (pickup point)",
+    "checkpointPlace": "Checkpoint",
+    "loadingCheckpoints": "Loading checkpoints…",
+    "viewOnMap": "Open in maps"
+  },
+  "login": {
+    "eyebrow": "Private studio",
+    "title": "Admin sign in.",
+    "subtitle": "Manage the biozah catalogue and incoming orders.",
+    "email": "Email",
+    "password": "Password",
+    "signingIn": "Signing in...",
+    "signIn": "Sign in",
+    "error": "The email or password was not recognised, or this account is not an administrator."
+  },
+  "categoriesPage": {
+    "eyebrow": "Explore",
+    "title": "Find your kind of care.",
+    "subtitle": "Start with what your skin, body or mood is asking for today.",
+    "empty": "No collections yet."
   }
 }

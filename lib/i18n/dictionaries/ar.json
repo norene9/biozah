@@ -4,7 +4,50 @@
     "overviewSub": "المنتجات والمجموعات والطلبات في مكان واحد.",
     "storeLink": "عرض المتجر",
     "totalRevenue": "إجمالي الإيرادات",
-    "orders": "طلبات",
+    "orders": {
+      "changeStatus": "تغيير حالة الطلب",
+      "changeStatusHint": "سيتم الحفظ في الخلفية وإرسال تنبيهات عبر البريد الإلكتروني.",
+      "saveStatus": "حفظ الحالة",
+      "saving": "جارٍ الحفظ…",
+      "customerShippingTitle": "تفاصيل العميل والتوصيل",
+      "fullName": "الاسم الكامل",
+      "emailAddress": "البريد الإلكتروني",
+      "phoneNumber": "رقم الهاتف",
+      "wilaya": "الولاية",
+      "loadingWilayas": "جارٍ تحميل الولايات…",
+      "commune": "البلدية",
+      "fullAddress": "العنوان الكامل للتوصيل",
+      "deliveryMethod": "طريقة التوصيل",
+      "homeDelivery": "توصيل للمنزل",
+      "stopDeskPickup": "مكتب التوقف / استلام",
+      "paymentMethod": "طريقة الدفع",
+      "cashOnDelivery": "الدفع عند الاستلام",
+      "bankTransfer": "تحويل بنكي",
+      "updateOrderInfo": "تحديث معلومات الطلب",
+      "yourSelection": "اختياراتك",
+      "orderSummary": "ملخص الطلب",
+      "itemsSubtotal": "المجموع الفرعي للمنتجات",
+      "deliveryFee": "رسوم التوصيل",
+      "total": "الإجمالي",
+      "deleteOrder": "حذف الطلب",
+      "deleteConfirmTitle": "حذف هذا الطلب؟",
+      "deleteConfirmHint": "لا يمكن التراجع عن هذا الإجراء.",
+      "cancel": "إلغاء",
+      "delete": "حذف",
+      "deleting": "جارٍ الحذف…",
+      "close": "إغلاق",
+      "statusUpdateError": "تعذر تحديث الحالة.",
+      "infoUpdateError": "تعذر تحديث الطلب.",
+      "deleteError": "تعذر حذف الطلب.",
+      "zonesLoadError": "تعذر تحميل مناطق تسعير التوصيل.",
+      "statusLabels": {
+        "pending": "قيد الانتظار",
+        "confirmed": "تم التأكيد",
+        "shipped": "تم الشحن",
+        "delivered": "تم التوصيل",
+        "cancelled": "تم الإلغاء"
+      }
+    },
     "pendingOrders": "الطلبات المعلقة",
     "actionNeeded": "يتطلب إجراء",
     "allClear": "كل شيء على ما يرام",
@@ -60,52 +103,8 @@
     "settingsTitle": "إعدادات المتجر.",
     "settingsSub": "بيانات حسابك ومعلومات التذييل.",
     "deliveryTitle": "مناطق التوصيل.",
-    "deliverySub": "حددي أسعار التوصيل للمنزل ومكتب التوقف لكل ولاية.",  "orders": {
-    "changeStatus": "تغيير حالة الطلب",
-    "changeStatusHint": "سيتم الحفظ في الخلفية وإرسال تنبيهات عبر البريد الإلكتروني.",
-    "saveStatus": "حفظ الحالة",
-    "saving": "جارٍ الحفظ…",
-    "customerShippingTitle": "تفاصيل العميل والتوصيل",
-    "fullName": "الاسم الكامل",
-    "emailAddress": "البريد الإلكتروني",
-    "phoneNumber": "رقم الهاتف",
-    "wilaya": "الولاية",
-    "loadingWilayas": "جارٍ تحميل الولايات…",
-    "commune": "البلدية",
-    "fullAddress": "العنوان الكامل للتوصيل",
-    "deliveryMethod": "طريقة التوصيل",
-    "homeDelivery": "توصيل للمنزل",
-    "stopDeskPickup": "مكتب التوقف / استلام",
-    "paymentMethod": "طريقة الدفع",
-    "cashOnDelivery": "الدفع عند الاستلام",
-    "bankTransfer": "تحويل بنكي",
-    "updateOrderInfo": "تحديث معلومات الطلب",
-    "yourSelection": "اختياراتك",
-    "orderSummary": "ملخص الطلب",
-    "itemsSubtotal": "المجموع الفرعي للمنتجات",
-    "deliveryFee": "رسوم التوصيل",
-    "total": "الإجمالي",
-    "deleteOrder": "حذف الطلب",
-    "deleteConfirmTitle": "حذف هذا الطلب؟",
-    "deleteConfirmHint": "لا يمكن التراجع عن هذا الإجراء.",
-    "cancel": "إلغاء",
-    "delete": "حذف",
-    "deleting": "جارٍ الحذف…",
-    "close": "إغلاق",
-    "statusUpdateError": "تعذر تحديث الحالة.",
-    "infoUpdateError": "تعذر تحديث الطلب.",
-    "deleteError": "تعذر حذف الطلب.",
-    "zonesLoadError": "تعذر تحميل مناطق تسعير التوصيل.",
-    "statusLabels": {
-      "pending": "قيد الانتظار",
-      "confirmed": "تم التأكيد",
-      "shipped": "تم الشحن",
-      "delivered": "تم التوصيل",
-      "cancelled": "تم الإلغاء"
-    }
-   
-  },
-   "deleteMessage": "هل أنت متأكد أنك تريد حذف"
+    "deliverySub": "حددي أسعار التوصيل للمنزل ومكتب التوقف لكل ولاية، وأديري نقاط الاستلام.",
+    "deleteMessage": "هل أنت متأكد أنك تريد حذف"
   },
   "forms": {
     "cancel": "إلغاء",
@@ -203,7 +202,26 @@
     "statusUpdateError": "تعذر تحديث الحالة.",
     "orderUpdateError": "تعذر تحديث الطلب.",
     "orderDeleteError": "تعذر حذف الطلب.",
-    "dropImageHere": "اسحب الصورة هنا"
+    "dropImageHere": "اسحب الصورة هنا",
+    "checkpointsTitle": "نقاط الاستلام",
+    "checkpointsSub": "أماكن الاستلام التي يمكن للزبائن اختيارها عند الدفع، ولكل منها سعر توصيل خاص",
+    "checkpointName": "اسم المكان",
+    "checkpointNamePlaceholder": "مثال: باب الزوار – مركز أرديس",
+    "gpsLink": "رابط GPS (اختياري)",
+    "gpsLinkPlaceholder": "https://maps.google.com/…",
+    "checkpointPrice": "سعر التوصيل (دج)",
+    "addCheckpoint": "إضافة نقطة استلام",
+    "adding": "جارٍ الإضافة…",
+    "noCheckpoints": "لا توجد نقاط استلام بعد. أضيفي أول مكان أعلاه.",
+    "openMap": "الخريطة",
+    "noMap": "بدون رابط",
+    "delete": "حذف",
+    "deleting": "جارٍ الحذف…",
+    "deleteCheckpointConfirm": "حذف نقطة الاستلام هذه؟",
+    "checkpointNameRequired": "يرجى إدخال اسم نقطة الاستلام.",
+    "checkpointGpsInvalid": "يجب أن يبدأ رابط GPS بـ http:// أو https://",
+    "checkpointSaveError": "تعذر حفظ نقطة الاستلام.",
+    "checkpointDeleteError": "تعذر حذف نقطة الاستلام."
   },
   "shop": {
     "filters": "الفلاتر والفئات",
@@ -320,7 +338,13 @@
     "items": "المنتجات",
     "youSave": "وفّرتِ",
     "delivery": "التوصيل",
-    "total": "الإجمالي"
+    "total": "الإجمالي",
+    "checkpoint": "نقطة استلام (Checkpoint)",
+    "checkpointLabel": "نقطة الاستلام",
+    "chooseCheckpoint": "يرجى اختيار نقطة الاستلام.",
+    "noCheckpoints": "لا توجد نقاط استلام متاحة",
+    "viewOnMap": "فتح في الخريطة",
+    "checkpointHint": "ستستلمين طلبك من هذا المكان."
   },
   "home": {
     "heroTitle1": "جمال خالد،",
@@ -329,9 +353,18 @@
     "exploreNow": "اكتشفي الآن",
     "heroNote": "فعّال بهدوء.",
     "features": [
-      { "title": "لطيف بطبيعته", "text": "تركيبات مصنوعة لبشرة كل يوم." },
-      { "title": "مكونات طبيعية", "text": "مكونات فعّالة بسيطة ومختارة بعناية." },
-      { "title": "صُنع للاستخدام اليومي", "text": "قوام خفيف يناسب روتينك." }
+      {
+        "title": "لطيف بطبيعته",
+        "text": "تركيبات مصنوعة لبشرة كل يوم."
+      },
+      {
+        "title": "مكونات طبيعية",
+        "text": "مكونات فعّالة بسيطة ومختارة بعناية."
+      },
+      {
+        "title": "صُنع للاستخدام اليومي",
+        "text": "قوام خفيف يناسب روتينك."
+      }
     ],
     "bestSelling": "الأكثر مبيعاً لدينا",
     "ourProducts": "منتجاتنا",
@@ -383,6 +416,26 @@
       "shipped": "تم الشحن",
       "delivered": "تم التوصيل",
       "cancelled": "تم الإلغاء"
-    }
+    },
+    "checkpoint": "نقطة استلام (Checkpoint)",
+    "checkpointPlace": "نقطة الاستلام",
+    "loadingCheckpoints": "جارٍ تحميل نقاط الاستلام…",
+    "viewOnMap": "فتح في الخريطة"
+  },
+  "login": {
+    "eyebrow": "مساحة خاصة",
+    "title": "تسجيل دخول المسؤول.",
+    "subtitle": "إدارة كتالوج biozah والطلبات الواردة.",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "signingIn": "جارٍ تسجيل الدخول...",
+    "signIn": "تسجيل الدخول",
+    "error": "البريد الإلكتروني أو كلمة المرور غير صحيحة، أو أن هذا الحساب ليس حساب مسؤول."
+  },
+  "categoriesPage": {
+    "eyebrow": "اكتشفي",
+    "title": "اعثري على العناية التي تناسبك.",
+    "subtitle": "ابدئي بما تحتاجه بشرتك أو جسمك أو مزاجك اليوم.",
+    "empty": "لا توجد مجموعات بعد."
   }
 }

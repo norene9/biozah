@@ -37,6 +37,11 @@ export type StoredOrder = {
   address: string;
   delivery_method: string;
   payment_method: string;
+  wilaya_code?: string;
+  /** Set when delivery_method is "checkpoint": the pickup place chosen at checkout. */
+  checkpoint_id?: string;
+  checkpoint_name?: string;
+  checkpoint_gps?: string;
   subtotal: number;
   unit_price?: number;
   delivery_cost: number;
@@ -63,6 +68,8 @@ export type OrderInput = {
   address: string;
   delivery_method: string;
   payment_method: string;
+  wilaya_code?: string;
+  checkpoint_id?: string;
   items: { product_id: string; quantity: number }[];
 };
 export type DeliveryZone = {

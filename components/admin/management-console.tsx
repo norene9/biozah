@@ -12,6 +12,8 @@ import { ConfirmModal } from "@/components/confirm-modal";
 import { OrderDetailModal } from "@/components/admin/orders-detail-modal";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { CategoryEditor } from "@/app/[lang]/admin/categories/category-editor";
+import { localePath } from "@/lib/i18n/locale-path";
+import { useLocale } from "@/lib/i18n/use-locale";
 type AdminDict = Dictionary["admin"];
 
 const LOW_STOCK = 5;
@@ -76,6 +78,7 @@ export function ManagementConsole({
   ordersDict: Dictionary["orders"];
 }) {
   const router = useRouter();
+  const locale = useLocale();
   const [products, setProducts] = useState(initialProducts);
   useEffect(() => setProducts(initialProducts), [initialProducts]);
   const [categories, setCategories] = useState(initialCategories);
@@ -191,7 +194,7 @@ export function ManagementConsole({
           <h1>{dict.overview}</h1>
           <p>{dict.overviewSub}</p>
         </div>
-        <Link href="/" className="ad-link-btn">
+        <Link href={localePath(locale, "/")} className="ad-link-btn">
           {dict.storeLink} →
         </Link>
       </section>

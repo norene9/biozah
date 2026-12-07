@@ -4,7 +4,50 @@
     "overviewSub": "Produits, collections et commandes au même endroit.",
     "storeLink": "Voir la boutique",
     "totalRevenue": "Revenu total",
-    "orders": "commandes",
+    "orders": {
+      "changeStatus": "Modifier le statut de la commande",
+      "changeStatusHint": "La mise à jour sera enregistrée dans le backend et déclenchera des alertes par e-mail.",
+      "saveStatus": "Enregistrer le statut",
+      "saving": "Enregistrement…",
+      "customerShippingTitle": "Détails du client et de la livraison",
+      "fullName": "Nom complet",
+      "emailAddress": "Adresse e-mail",
+      "phoneNumber": "Numéro de téléphone",
+      "wilaya": "Wilaya",
+      "loadingWilayas": "Chargement des wilayas…",
+      "commune": "Commune",
+      "fullAddress": "Adresse complète de livraison",
+      "deliveryMethod": "Mode de livraison",
+      "homeDelivery": "Livraison à domicile",
+      "stopDeskPickup": "Point relais / retrait",
+      "paymentMethod": "Mode de paiement",
+      "cashOnDelivery": "Paiement à la livraison",
+      "bankTransfer": "Virement bancaire",
+      "updateOrderInfo": "Mettre à jour les informations de la commande",
+      "yourSelection": "Votre sélection",
+      "orderSummary": "Résumé de la commande",
+      "itemsSubtotal": "Sous-total des articles",
+      "deliveryFee": "Frais de livraison",
+      "total": "Total",
+      "deleteOrder": "Supprimer la commande",
+      "deleteConfirmTitle": "Supprimer cette commande ?",
+      "deleteConfirmHint": "Cette action est irréversible.",
+      "cancel": "Annuler",
+      "delete": "Supprimer",
+      "deleting": "Suppression…",
+      "close": "Fermer",
+      "statusUpdateError": "Impossible de mettre à jour le statut.",
+      "infoUpdateError": "Impossible de mettre à jour la commande.",
+      "deleteError": "Impossible de supprimer la commande.",
+      "zonesLoadError": "Impossible de charger les zones de tarification de livraison.",
+      "statusLabels": {
+        "pending": "En attente",
+        "confirmed": "Confirmée",
+        "shipped": "Expédiée",
+        "delivered": "Livrée",
+        "cancelled": "Annulée"
+      }
+    },
     "pendingOrders": "Commandes en attente",
     "actionNeeded": "Action requise",
     "allClear": "Tout est en ordre",
@@ -60,52 +103,8 @@
     "settingsTitle": "Paramètres de la boutique.",
     "settingsSub": "Vos informations de compte et de pied de page.",
     "deliveryTitle": "Zones de livraison.",
-    "deliverySub": "Définissez les prix à domicile et point relais pour chaque wilaya.",
-    "deleteMessage": "Êtes-vous sûr de vouloir supprimer",
-     "orders": {
-    "changeStatus": "Modifier le statut de la commande",
-    "changeStatusHint": "La mise à jour sera enregistrée dans le backend et déclenchera des alertes par e-mail.",
-    "saveStatus": "Enregistrer le statut",
-    "saving": "Enregistrement…",
-    "customerShippingTitle": "Détails du client et de la livraison",
-    "fullName": "Nom complet",
-    "emailAddress": "Adresse e-mail",
-    "phoneNumber": "Numéro de téléphone",
-    "wilaya": "Wilaya",
-    "loadingWilayas": "Chargement des wilayas…",
-    "commune": "Commune",
-    "fullAddress": "Adresse complète de livraison",
-    "deliveryMethod": "Mode de livraison",
-    "homeDelivery": "Livraison à domicile",
-    "stopDeskPickup": "Point relais / retrait",
-    "paymentMethod": "Mode de paiement",
-    "cashOnDelivery": "Paiement à la livraison",
-    "bankTransfer": "Virement bancaire",
-    "updateOrderInfo": "Mettre à jour les informations de la commande",
-    "yourSelection": "Votre sélection",
-    "orderSummary": "Résumé de la commande",
-    "itemsSubtotal": "Sous-total des articles",
-    "deliveryFee": "Frais de livraison",
-    "total": "Total",
-    "deleteOrder": "Supprimer la commande",
-    "deleteConfirmTitle": "Supprimer cette commande ?",
-    "deleteConfirmHint": "Cette action est irréversible.",
-    "cancel": "Annuler",
-    "delete": "Supprimer",
-    "deleting": "Suppression…",
-    "close": "Fermer",
-    "statusUpdateError": "Impossible de mettre à jour le statut.",
-    "infoUpdateError": "Impossible de mettre à jour la commande.",
-    "deleteError": "Impossible de supprimer la commande.",
-    "zonesLoadError": "Impossible de charger les zones de tarification de livraison.",
-    "statusLabels": {
-      "pending": "En attente",
-      "confirmed": "Confirmée",
-      "shipped": "Expédiée",
-      "delivered": "Livrée",
-      "cancelled": "Annulée"
-    }
-  }
+    "deliverySub": "Définissez les prix domicile et stop-desk par wilaya, et gérez les points de retrait.",
+    "deleteMessage": "Êtes-vous sûr de vouloir supprimer"
   },
   "forms": {
     "cancel": "Annuler",
@@ -203,7 +202,26 @@
     "statusUpdateError": "Impossible de mettre à jour le statut.",
     "orderUpdateError": "Impossible de mettre à jour la commande.",
     "orderDeleteError": "Impossible de supprimer la commande.",
-    "dropImageHere": "Déposez l'image ici"
+    "dropImageHere": "Déposez l'image ici",
+    "checkpointsTitle": "Points de retrait",
+    "checkpointsSub": "Lieux de retrait que les clients peuvent choisir au paiement, chacun avec son propre prix de livraison",
+    "checkpointName": "Nom du lieu",
+    "checkpointNamePlaceholder": "ex. Bab Ezzouar – centre Ardis",
+    "gpsLink": "Lien GPS (facultatif)",
+    "gpsLinkPlaceholder": "https://maps.google.com/…",
+    "checkpointPrice": "Prix de livraison (DZD)",
+    "addCheckpoint": "Ajouter un point",
+    "adding": "Ajout…",
+    "noCheckpoints": "Aucun point de retrait. Ajoutez votre premier lieu ci-dessus.",
+    "openMap": "Carte",
+    "noMap": "Aucun lien",
+    "delete": "Supprimer",
+    "deleting": "Suppression…",
+    "deleteCheckpointConfirm": "Supprimer ce point de retrait ?",
+    "checkpointNameRequired": "Veuillez saisir un nom pour le point de retrait.",
+    "checkpointGpsInvalid": "Le lien GPS doit commencer par http:// ou https://",
+    "checkpointSaveError": "Impossible d'enregistrer le point de retrait.",
+    "checkpointDeleteError": "Impossible de supprimer le point de retrait."
   },
   "shop": {
     "filters": "Filtres & Catégories",
@@ -320,7 +338,13 @@
     "items": "Articles",
     "youSave": "Vous économisez",
     "delivery": "Livraison",
-    "total": "Total"
+    "total": "Total",
+    "checkpoint": "Point de retrait (checkpoint)",
+    "checkpointLabel": "Point de retrait",
+    "chooseCheckpoint": "Veuillez choisir un point de retrait.",
+    "noCheckpoints": "Aucun point de retrait disponible",
+    "viewOnMap": "Ouvrir dans Maps",
+    "checkpointHint": "Vous récupérerez votre commande à cet endroit."
   },
   "home": {
     "heroTitle1": "Beauté intemporelle,",
@@ -329,8 +353,14 @@
     "exploreNow": "Découvrir",
     "heroNote": "Efficace en douceur.",
     "features": [
-      { "title": "Doux par nature", "text": "Des formules conçues pour la peau au quotidien." },
-      { "title": "Ingrédients naturels", "text": "Des actifs simples et bien choisis." },
+      {
+        "title": "Doux par nature",
+        "text": "Des formules conçues pour la peau au quotidien."
+      },
+      {
+        "title": "Ingrédients naturels",
+        "text": "Des actifs simples et bien choisis."
+      },
       {
         "title": "Fait pour un usage quotidien",
         "text": "Des textures légères qui s'intègrent à votre routine."
@@ -386,5 +416,26 @@
       "shipped": "Expédiée",
       "delivered": "Livrée",
       "cancelled": "Annulée"
-    }
-  }}
+    },
+    "checkpoint": "Point de retrait (checkpoint)",
+    "checkpointPlace": "Point de retrait",
+    "loadingCheckpoints": "Chargement des points de retrait…",
+    "viewOnMap": "Ouvrir dans Maps"
+  },
+  "login": {
+    "eyebrow": "Espace privé",
+    "title": "Connexion administrateur.",
+    "subtitle": "Gérez le catalogue biozah et les commandes reçues.",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "signingIn": "Connexion...",
+    "signIn": "Se connecter",
+    "error": "E-mail ou mot de passe non reconnu, ou ce compte n'est pas administrateur."
+  },
+  "categoriesPage": {
+    "eyebrow": "Explorer",
+    "title": "Trouvez le soin qui vous ressemble.",
+    "subtitle": "Commencez par ce dont votre peau, votre corps ou votre humeur a besoin aujourd'hui.",
+    "empty": "Aucune collection pour le moment."
+  }
+}

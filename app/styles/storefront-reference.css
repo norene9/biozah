@@ -54,7 +54,7 @@
 .storefront .hero-note {
   bottom: 24px;
   font-size: 18px;
-  left: 24px;
+  inset-inline-start: 24px;
   padding: 13px 16px;
 }
 .ritual-strip {

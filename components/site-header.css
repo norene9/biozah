@@ -67,7 +67,7 @@
 /* ---------- Right side ---------- */
 
 .header-actions {
-  margin-left: auto;
+  margin-inline-start: auto;
   display: flex;
   align-items: center;
   gap: 22px;
@@ -159,7 +159,7 @@
 .cart-count-badge {
   position: absolute;
   top: -6px;
-  right: -8px;
+  inset-inline-end: -8px;
   min-width: 16px;
   height: 16px;
   padding: 0 4px;
@@ -246,8 +246,8 @@
   }
 
   .header-actions {
-    margin-left: auto;
-    margin-right: 12px;
+    margin-inline-start: auto;
+    margin-inline-end: 12px;
   }
 
   .search-button span {

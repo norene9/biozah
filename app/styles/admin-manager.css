@@ -88,7 +88,7 @@
   justify-content: space-between;
   min-height: 44px;
   padding: 8px 10px;
-  text-align: left;
+  text-align: start;
   width: 100%;
 }
 
@@ -167,7 +167,7 @@
   font-size: 11px;
   padding: 13px 14px;
   position: sticky;
-  text-align: left;
+  text-align: start;
   top: 0;
   z-index: 1;
 }
@@ -264,7 +264,7 @@
   border-radius: 50%;
   content: "";
   height: 16px;
-  left: 2px;
+  inset-inline-start: 2px;
   position: absolute;
   top: 2px;
   width: 16px;
@@ -275,7 +275,7 @@
 }
 
 .toggle-label input:checked + span::after {
-  left: 18px;
+  inset-inline-start: 18px;
 }
 
 .product-mobile-list {
@@ -456,7 +456,7 @@
   flex-direction: column;
   min-width: 160px;
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   top: 46px;
   z-index: 20;
 }
@@ -466,7 +466,7 @@
   border: 0;
   color: var(--ink);
   padding: 12px 14px;
-  text-align: left;
+  text-align: start;
 }
 
 .collection-new-card {

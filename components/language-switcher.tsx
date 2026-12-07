@@ -1,19 +1,26 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { locales, localeNames, type Locale } from "@/lib/i18n/config";
+import { usePathname } from "next/navigation";
+import { isLocale, locales, localeNames, type Locale } from "@/lib/i18n/config";
 
 export function LanguageSwitcher() {
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const router = useRouter();
-  const current = pathname.split("/")[1];
+  const pathname = usePathname() ?? "/";
+  const segments = pathname.split("/");
+  const current = isLocale(segments[1]) ? segments[1] : undefined;
 
   function switchTo(locale: Locale) {
-    const segments = pathname.split("/");
-    segments[1] = locale;
-    const query = searchParams.toString();
-    router.push(segments.join("/") + (query ? `?${query}` : ""));
+    if (locale === current) return;
+    // The proxy saves this choice in a cookie when the new URL loads, so later links
+    // without a locale prefix keep the language.
+
+    const next = [...segments];
+    if (current) next[1] = locale;
+    else next.splice(1, 0, locale);
+    const target = next.join("/").replace(/\/$/, "") || `/${locale}`;
+
+    // A full page load (rather than a client-side push) guarantees the <html lang/dir>,
+    // fonts, and every server-rendered string switch together, including RTL layout.
+    window.location.assign(target + window.location.search + window.location.hash);
   }
 
   return (
@@ -22,6 +29,7 @@ export function LanguageSwitcher() {
         <button
           key={locale}
           type="button"
+          lang={locale}
           className={locale === current ? "language-option active" : "language-option"}
           aria-pressed={locale === current}
           onClick={() => switchTo(locale)}

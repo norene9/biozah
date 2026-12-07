@@ -11,6 +11,13 @@ type Zone = {
   deskDeliveryPrice: number;
 };
 
+type Checkpoint = { id: string; name: string; gpsUrl: string; price: number; active: boolean };
+type DeliveryMethod = "home" | "pickup" | "checkpoint";
+
+function toDeliveryMethod(value: string): DeliveryMethod {
+  return value === "pickup" || value === "checkpoint" ? value : "home";
+}
+
 // Dictionary is inferred automatically from dictionaries/en.json's shape, so this type
 // just aliases the "orders" key for convenience — add/edit strings in the JSON files,
 // never here.
@@ -43,6 +50,9 @@ export function OrderDetailModal({
 }) {
   const [zones, setZones] = useState<Zone[]>([]);
   const [zonesLoading, setZonesLoading] = useState(true);
+  const [checkpoints, setCheckpoints] = useState<Checkpoint[]>([]);
+  const [checkpointsLoading, setCheckpointsLoading] = useState(true);
+  const [checkpointId, setCheckpointId] = useState(order.checkpoint_id ?? "");
 
   const [status, setStatus] = useState(order.status);
   const [form, setForm] = useState({
@@ -52,7 +62,7 @@ export function OrderDetailModal({
     wilaya: order.wilaya,
     commune: order.commune,
     address: order.address,
-    delivery_method: (order.delivery_method === "pickup" ? "pickup" : "home") as "home" | "pickup",
+    delivery_method: toDeliveryMethod(order.delivery_method),
     payment_method: order.payment_method || "cash",
   });
 
@@ -68,6 +78,16 @@ export function OrderDetailModal({
       .then((data: Zone[]) => setZones(data))
       .catch(() => setMessage(dict.zonesLoadError))
       .finally(() => setZonesLoading(false));
+    // Admin list includes hidden checkpoints, so an order placed at one still shows it.
+    fetch("/api/admin/checkpoints")
+      .then((res) => res.json())
+      .then((data: unknown) => {
+        const list = Array.isArray(data) ? (data as Checkpoint[]) : [];
+        setCheckpoints(list);
+        setCheckpointId((current) => current || list.find((c) => c.active)?.id || "");
+      })
+      .catch(() => setCheckpoints([]))
+      .finally(() => setCheckpointsLoading(false));
     // dict is stable for the component's lifetime (comes from a server-loaded locale), so it's
     // intentionally left out of the dependency array to avoid re-fetching zones on every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -82,11 +102,18 @@ export function OrderDetailModal({
       zone.wilayaName.toLowerCase() === form.wilaya.toLowerCase() || zone.wilayaCode === form.wilaya,
   );
 
-  const deliveryCost = selectedZone
-    ? form.delivery_method === "home"
-      ? selectedZone.homeDeliveryPrice
-      : selectedZone.deskDeliveryPrice
-    : order.delivery_cost || 0;
+  const isCheckpoint = form.delivery_method === "checkpoint";
+  const selectedCheckpoint = checkpoints.find((checkpoint) => checkpoint.id === checkpointId);
+
+  const deliveryCost = isCheckpoint
+    ? selectedCheckpoint
+      ? selectedCheckpoint.price
+      : order.delivery_cost || 0
+    : selectedZone
+      ? form.delivery_method === "home"
+        ? selectedZone.homeDeliveryPrice
+        : selectedZone.deskDeliveryPrice
+      : order.delivery_cost || 0;
 
   const itemsSubtotal = order.subtotal || 0;
   const calculatedTotal = itemsSubtotal + deliveryCost;
@@ -112,6 +139,16 @@ export function OrderDetailModal({
       ...form,
       wilaya: selectedZone ? selectedZone.wilayaName : form.wilaya,
       wilaya_code: selectedZone ? selectedZone.wilayaCode : undefined,
+      ...(isCheckpoint && selectedCheckpoint
+        ? {
+            checkpoint_id: selectedCheckpoint.id,
+            checkpoint_name: selectedCheckpoint.name,
+            checkpoint_gps: selectedCheckpoint.gpsUrl,
+          }
+        : !isCheckpoint && order.checkpoint_id
+          ? // Moved off a checkpoint: clear the old pickup place from the order.
+            { checkpoint_id: "", checkpoint_name: "", checkpoint_gps: "" }
+          : {}),
       delivery_cost: deliveryCost,
       total: calculatedTotal,
     };
@@ -197,6 +234,8 @@ function statusLabel(dict: OrdersDict, status: string) {
               <input type="tel" value={form.phone} onChange={(e) => set("phone", e.target.value)} />
             </label>
           </div>
+          {!isCheckpoint && (
+          <>
           <div className="form-row">
             <label>
               {dict.wilaya}
@@ -226,12 +265,14 @@ function statusLabel(dict: OrdersDict, status: string) {
             {dict.fullAddress}
             <textarea rows={2} value={form.address} onChange={(e) => set("address", e.target.value)} />
           </label>
+          </>
+          )}
           <div className="form-row">
             <label>
               {dict.deliveryMethod}
               <select
                 value={form.delivery_method}
-                onChange={(e) => set("delivery_method", e.target.value as "home" | "pickup")}
+                onChange={(e) => set("delivery_method", e.target.value as DeliveryMethod)}
               >
                 <option value="home">
                   {dict.homeDelivery}
@@ -241,6 +282,9 @@ function statusLabel(dict: OrdersDict, status: string) {
                   {dict.stopDeskPickup}
                   {selectedZone ? ` · ${selectedZone.deskDeliveryPrice.toLocaleString()} DZD` : ""}
                 </option>
+                {(checkpoints.length > 0 || isCheckpoint) && (
+                  <option value="checkpoint">{dict.checkpoint}</option>
+                )}
               </select>
             </label>
             <label>
@@ -254,6 +298,37 @@ function statusLabel(dict: OrdersDict, status: string) {
               </select>
             </label>
           </div>
+
+          {isCheckpoint && (
+            <label>
+              {dict.checkpointPlace}
+              <select
+                value={checkpointId}
+                onChange={(e) => setCheckpointId(e.target.value)}
+                disabled={checkpointsLoading}
+              >
+                {checkpointsLoading && <option value="">{dict.loadingCheckpoints}</option>}
+                {!checkpointsLoading && !selectedCheckpoint && order.checkpoint_name && (
+                  <option value={checkpointId}>{order.checkpoint_name}</option>
+                )}
+                {checkpoints.map((checkpoint) => (
+                  <option key={checkpoint.id} value={checkpoint.id}>
+                    {checkpoint.name} · {checkpoint.price.toLocaleString()} DZD
+                  </option>
+                ))}
+              </select>
+              {(selectedCheckpoint?.gpsUrl || (!selectedCheckpoint && order.checkpoint_gps)) && (
+                <a
+                  className="order-modal-hint"
+                  href={selectedCheckpoint?.gpsUrl || order.checkpoint_gps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {dict.viewOnMap} ↗
+                </a>
+              )}
+            </label>
+          )}
 
           {message && <p className="form-error">{message}</p>}
 

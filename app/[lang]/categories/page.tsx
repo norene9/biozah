@@ -3,24 +3,26 @@ import Image from "next/image";
 import { getCategories } from "@/lib/store";
 import { localePath } from "@/lib/i18n/locale-path";
 import type { Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
 import "./categories.css";
 
 export default async function CategoriesPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   const locale = lang as Locale;
   const categories = await getCategories();
+  const { categoriesPage: t } = await getDictionary(locale);
 
   return (
     <main className="categories-page">
       <section className="page-intro">
-        <p className="eyebrow">Explore</p>
-        <h1>Find your kind of care.</h1>
-        <p>Start with what your skin, body or mood is asking for today.</p>
+        <p className="eyebrow">{t.eyebrow}</p>
+        <h1>{t.title}</h1>
+        <p>{t.subtitle}</p>
       </section>
 
       <section className="catalog">
         {categories.length === 0 ? (
-          <p className="catalog-empty">No collections yet.</p>
+          <p className="catalog-empty">{t.empty}</p>
         ) : (
           <div className="category-grid">
             {categories.map((category) => (

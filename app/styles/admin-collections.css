@@ -108,7 +108,7 @@
     flex-direction: column;
     min-width: 160px;
     position: absolute;
-    right: 0;
+    inset-inline-end: 0;
     top: 46px;
     z-index: 20
 }
@@ -119,7 +119,7 @@
     color: var(--ink);
     font-size: 12px;
     padding: 12px 14px;
-    text-align: left;
+    text-align: start;
     white-space: nowrap
 }
 

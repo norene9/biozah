@@ -89,7 +89,7 @@
 .hero-orb-one {
   width: 260px;
   height: 260px;
-  right: 9%;
+  inset-inline-end: 9%;
   top: 3%;
 
   background: linear-gradient(145deg, #78d0b3, #f4d0ca);
@@ -98,7 +98,7 @@
 .hero-orb-two {
   width: 180px;
   height: 180px;
-  left: 10%;
+  inset-inline-start: 10%;
   bottom: 4%;
 
   background: linear-gradient(145deg, #f0faef, #8bd99f);
@@ -107,7 +107,7 @@
 .hero-orb-three {
   width: 110px;
   height: 110px;
-  right: 3%;
+  inset-inline-end: 3%;
   bottom: 12%;
 
   background: linear-gradient(145deg, #54a651, #a0e2ae);
@@ -171,7 +171,7 @@
 
 .catalog-sidebar {
   padding: 30px 24px 30px 4px;
-  border-right: 1px solid #e1eee1;
+  border-inline-end: 1px solid #e1eee1;
 }
 
 .filter-block {

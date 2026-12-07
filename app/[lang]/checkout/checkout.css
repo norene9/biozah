@@ -444,3 +444,13 @@
     gap: 22px;
   }
 }
+.checkout-checkpoint-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.checkout-checkpoint-hint a {
+  text-decoration: underline;
+}

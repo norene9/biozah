@@ -49,7 +49,7 @@
 .detail-chip {
   position: absolute;
   top: 16px;
-  left: 16px;
+  inset-inline-start: 16px;
   padding: 3px 12px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.94);

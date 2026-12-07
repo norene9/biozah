@@ -117,7 +117,7 @@
 .cart-discount-badge {
   position: absolute;
   top: 6px;
-  left: 6px;
+  inset-inline-start: 6px;
   padding: 3px 6px;
   border-radius: 10px;
   background-color: #3e5146;
@@ -322,8 +322,8 @@
 /* All Mobile Devices (iPhone 16 @ 393px, Samsung A55 @ 412px, etc.) */
 @media (max-width: 480px) {
   .cart-page {
-    padding-left: 14px;
-    padding-right: 14px;
+    padding-inline-start: 14px;
+    padding-inline-end: 14px;
   }
 
   .cart-item {

@@ -27,6 +27,10 @@ export async function PATCH(request: Request) {
     address?: string;
     delivery_method?: string;
     payment_method?: string;
+    wilaya_code?: string;
+    checkpoint_id?: string;
+    checkpoint_name?: string;
+    checkpoint_gps?: string;
     delivery_cost?: number;
     subtotal?: number;
     discount_amount?: number;

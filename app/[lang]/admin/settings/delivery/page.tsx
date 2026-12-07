@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { getCurrentAdmin } from "@/lib/firebase/server";
 import { getDeliveryZones } from "@/lib/firebase/delivery";
 import { DeliveryZonesTable } from "@/components/admin/delivery-zones-table";
+import { getCheckpoints } from "@/lib/firebase/checkpoints";
+import { CheckpointsTable } from "@/components/admin/checkpoints-table";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -12,7 +14,7 @@ export default async function DeliveryZonesPage({ params }: { params: Promise<{ 
   const { lang } = await params;
   if (!(await getCurrentAdmin())) redirect(`/${lang}/admin/login`);
   const dict = await getDictionary(lang as Locale);
-  const zones = await getDeliveryZones();
+  const [zones, checkpoints] = await Promise.all([getDeliveryZones(), getCheckpoints()]);
 
   return (
     <>
@@ -22,6 +24,7 @@ export default async function DeliveryZonesPage({ params }: { params: Promise<{ 
           <p>{dict.admin.deliverySub}</p>
         </div>
       </section>
+      <CheckpointsTable initialCheckpoints={checkpoints} dict={dict.forms} />
       <DeliveryZonesTable initialZones={zones} dict={dict.forms} />
     </>
   );

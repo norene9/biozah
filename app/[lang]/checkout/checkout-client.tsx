@@ -15,13 +15,20 @@ type Zone = {
   deskDeliveryPrice: number;
 };
 
+type Checkpoint = { id: string; name: string; gpsUrl: string; price: number };
+type DeliveryMethod = "home" | "pickup" | "checkpoint";
+
 export function CheckoutClient({ dict }: { dict: Dictionary["checkout"] }) {
   const { items, clear } = useCart();
   const locale = useLocale();
   const [zones, setZones] = useState<Zone[]>([]);
   const [zonesLoading, setZonesLoading] = useState(true);
   const [wilayaCode, setWilayaCode] = useState("");
-  const [deliveryMethod, setDeliveryMethod] = useState<"home" | "pickup">("home");
+  // null until the customer picks one; see `deliveryMethod` below for the default.
+  const [chosenMethod, setDeliveryMethod] = useState<DeliveryMethod | null>(null);
+  const [checkpoints, setCheckpoints] = useState<Checkpoint[]>([]);
+  const [checkpointsLoading, setCheckpointsLoading] = useState(true);
+  const [checkpointId, setCheckpointId] = useState("");
 
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -37,12 +44,34 @@ export function CheckoutClient({ dict }: { dict: Dictionary["checkout"] }) {
       .finally(() => setZonesLoading(false));
   }, [dict.zonesError]);
 
+  useEffect(() => {
+    fetch("/api/checkpoints")
+      .then((res) => res.json())
+      .then((data: unknown) => {
+        const list = Array.isArray(data) ? (data as Checkpoint[]) : [];
+        setCheckpoints(list);
+        if (list.length > 0) setCheckpointId(list[0].id);
+      })
+      .catch(() => setCheckpoints([]))
+      .finally(() => setCheckpointsLoading(false));
+  }, []);
+
+  // If the store only offers checkpoints (no wilaya zones), default to that option.
+  const deliveryMethod: DeliveryMethod =
+    chosenMethod ??
+    (!zonesLoading && zones.length === 0 && checkpoints.length > 0 ? "checkpoint" : "home");
+
+  const isCheckpoint = deliveryMethod === "checkpoint";
   const selectedZone = zones.find((zone) => zone.wilayaCode === wilayaCode);
-  const deliveryPrice = selectedZone
-    ? deliveryMethod === "home"
-      ? selectedZone.homeDeliveryPrice
-      : selectedZone.deskDeliveryPrice
-    : 0;
+  const selectedCheckpoint = checkpoints.find((checkpoint) => checkpoint.id === checkpointId);
+  const deliveryReady = isCheckpoint ? Boolean(selectedCheckpoint) : Boolean(selectedZone);
+  const deliveryPrice = isCheckpoint
+    ? (selectedCheckpoint?.price ?? 0)
+    : selectedZone
+      ? deliveryMethod === "home"
+        ? selectedZone.homeDeliveryPrice
+        : selectedZone.deskDeliveryPrice
+      : 0;
 
   const itemsTotal = items.reduce(
     (sum, { product, quantity }) => sum + finalPrice(product) * quantity,
@@ -57,7 +86,11 @@ export function CheckoutClient({ dict }: { dict: Dictionary["checkout"] }) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!selectedZone) {
+    if (isCheckpoint && !selectedCheckpoint) {
+      setError(dict.chooseCheckpoint);
+      return;
+    }
+    if (!isCheckpoint && !selectedZone) {
       setError(dict.chooseWilaya);
       return;
     }
@@ -72,8 +105,9 @@ export function CheckoutClient({ dict }: { dict: Dictionary["checkout"] }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...data,
-        wilaya: selectedZone.wilayaName,
-        wilaya_code: selectedZone.wilayaCode,
+        ...(isCheckpoint
+          ? { checkpoint_id: selectedCheckpoint?.id }
+          : { wilaya: selectedZone?.wilayaName, wilaya_code: selectedZone?.wilayaCode }),
         delivery_method: deliveryMethod,
         items: items.map(({ product, quantity }) => ({ product_id: product.id, quantity })),
       }),
@@ -141,6 +175,8 @@ export function CheckoutClient({ dict }: { dict: Dictionary["checkout"] }) {
                 <input name="phone" required autoComplete="tel" />
               </label>
 
+              {!isCheckpoint && (
+              <>
               <div className="form-row">
                 <label>
                   <span>{dict.wilaya}</span>
@@ -172,6 +208,8 @@ export function CheckoutClient({ dict }: { dict: Dictionary["checkout"] }) {
                 <span>{dict.fullAddress}</span>
                 <textarea name="address" required rows={4} />
               </label>
+              </>
+              )}
             </div>
           </div>
 
@@ -186,10 +224,8 @@ export function CheckoutClient({ dict }: { dict: Dictionary["checkout"] }) {
                 <span>{dict.deliveryMethod}</span>
                 <select
                   value={deliveryMethod}
-                  onChange={(event) =>
-                    setDeliveryMethod(event.target.value as "home" | "pickup")
-                  }
-                  disabled={!selectedZone}
+                  onChange={(event) => setDeliveryMethod(event.target.value as DeliveryMethod)}
+                  disabled={!selectedZone && checkpoints.length === 0}
                 >
                   <option value="home">
                     {dict.homeDelivery}
@@ -203,8 +239,46 @@ export function CheckoutClient({ dict }: { dict: Dictionary["checkout"] }) {
                       ? ` · ${selectedZone.deskDeliveryPrice.toLocaleString()} DZD`
                       : ""}
                   </option>
+                  {checkpoints.length > 0 && (
+                    <option value="checkpoint">{dict.checkpoint}</option>
+                  )}
                 </select>
               </label>
+
+              {isCheckpoint && (
+                <label>
+                  <span>{dict.checkpointLabel}</span>
+                  <select
+                    value={checkpointId}
+                    onChange={(event) => setCheckpointId(event.target.value)}
+                    required
+                    disabled={checkpointsLoading || checkpoints.length === 0}
+                  >
+                    {checkpointsLoading && <option value="">{dict.loading}</option>}
+                    {!checkpointsLoading && checkpoints.length === 0 && (
+                      <option value="">{dict.noCheckpoints}</option>
+                    )}
+                    {checkpoints.map((checkpoint) => (
+                      <option key={checkpoint.id} value={checkpoint.id}>
+                        {checkpoint.name} · {checkpoint.price.toLocaleString()} DZD
+                      </option>
+                    ))}
+                  </select>
+                  {selectedCheckpoint && (
+                    <small className="checkout-checkpoint-hint">
+                      {dict.checkpointHint}
+                      {selectedCheckpoint.gpsUrl && (
+                        <>
+                          {" "}
+                          <a href={selectedCheckpoint.gpsUrl} target="_blank" rel="noopener noreferrer">
+                            {dict.viewOnMap} ↗
+                          </a>
+                        </>
+                      )}
+                    </small>
+                  )}
+                </label>
+              )}
 
               <label>
                 <span>{dict.paymentMethod}</span>
@@ -220,7 +294,7 @@ export function CheckoutClient({ dict }: { dict: Dictionary["checkout"] }) {
 
           <button
             className="place-order-button"
-            disabled={busy || !selectedZone}
+            disabled={busy || !deliveryReady}
             type="submit"
           >
             {busy ? (
@@ -281,7 +355,7 @@ export function CheckoutClient({ dict }: { dict: Dictionary["checkout"] }) {
               <div>
                 <span>{dict.delivery}</span>
                 <span>
-                  {selectedZone ? `${deliveryPrice.toLocaleString()} DZD` : "—"}
+                  {deliveryReady ? `${deliveryPrice.toLocaleString()} DZD` : "—"}
                 </span>
               </div>
             </div>

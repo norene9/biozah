@@ -31,7 +31,7 @@
   margin: 10px 0 8px;
   min-height: 42px;
   padding: 0 12px;
-  text-align: left;
+  text-align: start;
   width: 100%;
 }
 .rail-all-products span {
@@ -91,7 +91,7 @@
   flex-direction: column;
   gap: 3px;
   min-width: 0;
-  padding-left: 10px;
+  padding-inline-start: 10px;
 }
 .rail-card-content strong {
   overflow: hidden;

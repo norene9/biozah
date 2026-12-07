@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&family=Tajawal:wght@400;500;700&display=swap");
 @import "tailwindcss";
 @import "./styles/admin-layout.css";
 @import "./styles/admin-collections.css";
@@ -42,7 +42,7 @@
   color: var(--muted);
   font-size: 13px;
   padding: 12px 14px;
-  text-align: left;
+  text-align: start;
   width: 100%;
 }
 
@@ -100,8 +100,8 @@
 
 .admin-page .admin-container {
   max-width: 1480px;
-  padding-left: 40px;
-  padding-right: 40px;
+  padding-inline-start: 40px;
+  padding-inline-end: 40px;
 }
 
 .admin-page-header {
@@ -154,7 +154,7 @@
     color: var(--ink);
     font-size: 13px;
     padding: 14px 4px;
-    text-align: left;
+    text-align: start;
   }
 
   .admin-page {
@@ -162,8 +162,8 @@
   }
 
   .admin-page .admin-container {
-    padding-left: 18px;
-    padding-right: 18px;
+    padding-inline-start: 18px;
+    padding-inline-end: 18px;
   }
 
   .admin-page-header {
@@ -257,7 +257,7 @@ button:disabled {
 }
 
 .nav .admin-link {
-  margin-left: 25px;
+  margin-inline-start: 25px;
 }
 
 .cart-link {
@@ -312,7 +312,7 @@ button:disabled {
   min-width: 160px;
   padding: 8px 0;
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   top: 28px;
 }
 
@@ -324,7 +324,7 @@ button:disabled {
   font: inherit;
   font-size: 12px;
   padding: 10px 15px;
-  text-align: left;
+  text-align: start;
   white-space: nowrap;
 }
 
@@ -507,7 +507,7 @@ h3 {
   background: rgba(250, 251, 248, 0.92);
   bottom: 14px;
   font-size: 12px;
-  left: 14px;
+  inset-inline-start: 14px;
   opacity: 0;
   padding: 10px 13px;
   position: absolute;
@@ -865,7 +865,7 @@ select {
 
 .order-details ul {
   margin: 0;
-  padding-left: 18px;
+  padding-inline-start: 18px;
 }
 
 .image-uploader {
@@ -1210,7 +1210,7 @@ select {
   font-weight: 600;
   padding: 11px 12px;
   position: sticky;
-  text-align: left;
+  text-align: start;
   top: 0;
   z-index: 1;
 }
@@ -1230,7 +1230,7 @@ select {
   max-width: 280px;
   overflow: hidden;
   padding: 11px 12px;
-  text-align: left;
+  text-align: start;
   text-overflow: ellipsis;
   width: 100%;
 }
@@ -1307,7 +1307,7 @@ select {
   max-width: 260px;
   overflow: hidden;
   padding: 10px 12px;
-  text-align: left;
+  text-align: start;
   text-overflow: ellipsis;
   white-space: nowrap;
   width: 100%;
@@ -1367,7 +1367,7 @@ select {
   border-radius: 50%;
   content: "";
   height: 16px;
-  left: 2px;
+  inset-inline-start: 2px;
   position: absolute;
   top: 2px;
   transition: left 0.15s;
@@ -1379,7 +1379,7 @@ select {
 }
 
 .cell-toggle input:checked + span:after {
-  left: 18px;
+  inset-inline-start: 18px;
 }
 
 .row-delete {
@@ -1859,7 +1859,7 @@ select {
   }
 
   .nav .admin-link {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 
   .hero {
@@ -1928,7 +1928,7 @@ select {
 
   .remove {
     grid-column: 2;
-    text-align: left;
+    text-align: start;
   }
 
   .admin-grid {
@@ -2010,5 +2010,49 @@ select {
     height: 88%;
     max-width: none;
     padding: 24px 20px;
+  }
+}
+
+/* ---------- Arabic / right-to-left ----------
+   Arabic is the store's main language. Use an Arabic typeface everywhere (the Latin display
+   fonts have no Arabic glyphs) and drop letter-spacing, which breaks Arabic letter joining. */
+[dir="rtl"] body,
+[dir="rtl"] button,
+[dir="rtl"] input,
+[dir="rtl"] select,
+[dir="rtl"] textarea {
+  font-family: "Tajawal", "DM Sans", sans-serif;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4 {
+  font-family: "Tajawal", "Playfair Display", serif;
+  font-weight: 700;
+}
+
+[dir="rtl"] *,
+[dir="rtl"] *::before,
+[dir="rtl"] *::after {
+  letter-spacing: normal !important;
+}
+
+/* Prices, phone numbers, e-mails and links stay left-to-right inside Arabic text. */
+[dir="rtl"] input[type="email"],
+[dir="rtl"] input[type="tel"],
+[dir="rtl"] input[type="url"],
+[dir="rtl"] input[type="number"] {
+  direction: ltr;
+  text-align: end;
+}
+
+/* The admin drawer slides in from the right in RTL. */
+@media (max-width: 1023px) {
+  [dir="rtl"] .ad-sidebar {
+    transform: translateX(100%);
+  }
+  [dir="rtl"] .ad-sidebar[data-open] {
+    transform: translateX(0);
   }
 }
