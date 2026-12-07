@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentAdmin } from "@/lib/firebase/server";
-import { getFirestoreOrders, updateFirestoreOrderStatus,updateFirestoreOrder } from "@/lib/firestore";
+import { getFirestoreOrders, updateFirestoreOrderStatus,updateFirestoreOrder, deleteFirestoreOrder } from "@/lib/firestore";
 
 export async function GET() {
   if (!(await getCurrentAdmin()))
@@ -62,5 +62,19 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ ok: true });
   } catch (error) {
     return NextResponse.json({ error: "Unable to update this order." }, { status: 502 });
+  }
+}
+
+// Used by the "Delete order" button in the admin order window.
+export async function DELETE(request: Request) {
+  if (!(await getCurrentAdmin()))
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  const { orderId } = (await request.json().catch(() => ({}))) as { orderId?: string };
+  if (!orderId) return NextResponse.json({ error: "Order ID is required." }, { status: 400 });
+  try {
+    await deleteFirestoreOrder(orderId);
+    return NextResponse.json({ ok: true });
+  } catch {
+    return NextResponse.json({ error: "Unable to delete this order." }, { status: 502 });
   }
 }

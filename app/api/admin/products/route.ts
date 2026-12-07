@@ -9,13 +9,7 @@ import {
 import { destroyCloudinaryImage } from "@/lib/cloudinary";
 import type { Product } from "@/types/store";
 
-function slugify(value: string) {
-  return value
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
+import { slugOrFallback } from "@/lib/slug";
 
 export async function POST(request: Request) {
   if (!(await getCurrentAdmin()))
@@ -35,11 +29,10 @@ export async function POST(request: Request) {
   };
 
   const name = body.name?.trim();
-  const slug = name ? slugify(name) : "";
+  const slug = name ? slugOrFallback(name, "product") : "";
 
   if (
     !name ||
-    !slug ||
     !body.category_id ||
     body.price === undefined ||
     !Number.isFinite(body.price) ||
