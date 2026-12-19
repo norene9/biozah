@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useCart } from "@/components/cart-provider";
-import { finalPrice, hasDiscount } from "@/lib/pricing";
+import { finalPrice, formatPrice, hasDiscount } from "@/lib/pricing";
 import { localePath } from "@/lib/i18n/locale-path";
 import { useLocale } from "@/lib/i18n/use-locale";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
@@ -230,13 +230,13 @@ export function CheckoutClient({ dict }: { dict: Dictionary["checkout"] }) {
                   <option value="home">
                     {dict.homeDelivery}
                     {selectedZone
-                      ? ` · ${selectedZone.homeDeliveryPrice.toLocaleString()} DZD`
+                      ? ` · ${formatPrice(selectedZone.homeDeliveryPrice)}`
                       : ""}
                   </option>
                   <option value="pickup">
                     {dict.pickup}
                     {selectedZone
-                      ? ` · ${selectedZone.deskDeliveryPrice.toLocaleString()} DZD`
+                      ? ` · ${formatPrice(selectedZone.deskDeliveryPrice)}`
                       : ""}
                   </option>
                   {checkpoints.length > 0 && (
@@ -260,7 +260,7 @@ export function CheckoutClient({ dict }: { dict: Dictionary["checkout"] }) {
                     )}
                     {checkpoints.map((checkpoint) => (
                       <option key={checkpoint.id} value={checkpoint.id}>
-                        {checkpoint.name} · {checkpoint.price.toLocaleString()} DZD
+                        {checkpoint.name} · {formatPrice(checkpoint.price)}
                       </option>
                     ))}
                   </select>
@@ -303,7 +303,7 @@ export function CheckoutClient({ dict }: { dict: Dictionary["checkout"] }) {
               <>
                 <span>{dict.placeOrder}</span>
                 <span className="place-order-total">
-                  {total.toLocaleString()} DZD
+                  {formatPrice(total)}
                 </span>
                 <span>↗</span>
               </>
@@ -329,10 +329,10 @@ export function CheckoutClient({ dict }: { dict: Dictionary["checkout"] }) {
                       {quantity} ×{" "}
                       {hasDiscount(product) && (
                         <s className="checkout-old-price">
-                          {product.price.toLocaleString()}
+                          {formatPrice(product.price, product.currency)}
                         </s>
                       )}{" "}
-                      {finalPrice(product).toLocaleString()} {product.currency}
+                      {formatPrice(finalPrice(product), product.currency)}
                     </span>
                   </div>
                 </div>
@@ -344,25 +344,25 @@ export function CheckoutClient({ dict }: { dict: Dictionary["checkout"] }) {
             <div className="checkout-summary-lines">
               <div>
                 <span>{dict.items}</span>
-                <span>{itemsTotal.toLocaleString()} DZD</span>
+                <span>{formatPrice(itemsTotal)}</span>
               </div>
               {savings > 0 && (
                 <div className="checkout-savings">
                   <span>{dict.youSave}</span>
-                  <span>−{savings.toLocaleString()} DZD</span>
+                  <span>{formatPrice(savings, "DZD", "−")}</span>
                 </div>
               )}
               <div>
                 <span>{dict.delivery}</span>
                 <span>
-                  {deliveryReady ? `${deliveryPrice.toLocaleString()} DZD` : "—"}
+                  {deliveryReady ? formatPrice(deliveryPrice) : "—"}
                 </span>
               </div>
             </div>
 
             <div className="checkout-total">
               <span>{dict.total}</span>
-              <strong>{total.toLocaleString()} DZD</strong>
+              <strong>{formatPrice(total)}</strong>
             </div>
           </div>
         </aside>

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getCategoryName, getProductBySlug } from "@/lib/store";
 import { AddToCart } from "@/components/add-to-cart";
+import { finalPrice, formatPrice, hasDiscount } from "@/lib/pricing";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -36,7 +37,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {categoryName && <p className="eyebrow">{categoryName}</p>}
           <h1>{product.name}</h1>
           <p className="price">
-            {product.price.toLocaleString()} {product.currency}
+            {hasDiscount(product) && (
+              <s className="price-old">{formatPrice(product.price, product.currency)}</s>
+            )}
+            <span>{formatPrice(finalPrice(product), product.currency)}</span>
           </p>
 
           {product.description && <p className="description">{product.description}</p>}

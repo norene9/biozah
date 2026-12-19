@@ -84,7 +84,7 @@
 }
 
 .language-option.active {
-  background: var(--ink);
+  background: var(--brand);
   border-color: var(--ink);
   color: var(--cream);
 }
@@ -172,13 +172,16 @@
 }
 
 :root {
-  --ink: #183c35;
-  --muted: #71847e;
-  --green: #315e50;
+  /* Brand palette: sage for buttons and filled accents, dark olive for headings and text */
+  --brand: #607a5f;
+  --brand-hover: #4f674e;
+  --ink: #3c543c;
+  --muted: #718471;
+  --green: #3b543b;
   --pale: #edf4ef;
-  --line: #d9e5dd;
+  --line: #d9e5d9;
   --cream: #fafbf8;
-  --accent: #d8e7c9;
+  --accent: #cce4cc;
 }
 
 * {
@@ -230,9 +233,9 @@ button:disabled {
 
 .brand-mark {
   align-items: center;
-  background: var(--ink);
+  background: var(--brand);
   border-radius: 50%;
-  color: #e6f0dc;
+  color: #dfeedf;
   display: inline-flex;
   font-family: "Playfair Display", serif;
   font-size: 22px;
@@ -249,7 +252,7 @@ button:disabled {
 }
 
 .nav a {
-  color: #526961;
+  color: #526952;
 }
 
 .nav a:hover {
@@ -293,7 +296,7 @@ button:disabled {
 .settings-trigger {
   background: none;
   border: 0;
-  color: #526961;
+  color: #526952;
   font: inherit;
   padding: 0;
 }
@@ -305,7 +308,7 @@ button:disabled {
 .settings-dropdown {
   background: var(--cream);
   border: 1px solid var(--line);
-  box-shadow: 0 12px 30px rgba(24, 60, 53, 0.1);
+  box-shadow: 0 12px 30px rgba(60, 84, 60, 0.1);
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -376,7 +379,7 @@ h3 {
 }
 
 .eyebrow {
-  color: #788d80;
+  color: #788d78;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -401,13 +404,13 @@ h3 {
 }
 
 .button-dark {
-  background: var(--ink);
+  background: var(--brand);
   color: white;
 }
 
 .hero-art {
   background:
-    linear-gradient(145deg, rgba(208, 225, 201, 0.2), rgba(141, 178, 153, 0.5)),
+    linear-gradient(145deg, rgba(201, 225, 201, 0.2), rgba(141, 178, 141, 0.5)),
       center/cover;
   min-height: 510px;
   position: relative;
@@ -467,7 +470,7 @@ h3 {
 }
 
 .category-tile:before {
-  background: linear-gradient(0deg, rgba(17, 50, 42, 0.7), transparent 60%);
+  background: linear-gradient(0deg, rgba(27, 40, 27, 0.7), transparent 60%);
   content: "";
   inset: 0;
   position: absolute;
@@ -531,7 +534,7 @@ h3 {
 }
 
 .price {
-  color: #557168;
+  color: #557155;
   font-size: 13px;
   margin: 0;
 }
@@ -629,7 +632,7 @@ h3 {
 }
 
 .summary-total {
-  border-top: 1px solid #cdded2;
+  border-top: 1px solid #cddecd;
   font-size: 16px !important;
   margin: 12px 0 20px;
   padding-top: 18px !important;
@@ -1354,7 +1357,7 @@ select {
 }
 
 .cell-toggle span {
-  background: #c7d7ce;
+  background: #c7d7c7;
   border-radius: 20px;
   display: block;
   height: 20px;
@@ -1375,7 +1378,7 @@ select {
 }
 
 .cell-toggle input:checked + span {
-  background: var(--green);
+  background: var(--brand);
 }
 
 .cell-toggle input:checked + span:after {
@@ -1435,7 +1438,7 @@ select {
 
 .dialog-overlay {
   align-items: center;
-  background: rgba(24, 60, 53, 0.28);
+  background: rgba(60, 84, 60, 0.28);
   display: flex;
   inset: 0;
   justify-content: center;
@@ -1553,7 +1556,7 @@ select {
 }
 
 .settings-status i {
-  background: #4d9a69;
+  background: #5f885f;
   border-radius: 50%;
   display: inline-block;
   height: 7px;
@@ -1736,7 +1739,7 @@ select {
 
 .guide-overlay {
   align-items: stretch;
-  background: rgba(24, 60, 53, 0.28);
+  background: rgba(60, 84, 60, 0.28);
   display: flex;
   inset: 0;
   justify-content: flex-end;
@@ -1746,7 +1749,7 @@ select {
 
 .guide-drawer {
   background: var(--cream);
-  box-shadow: -15px 0 40px rgba(24, 60, 53, 0.15);
+  box-shadow: -15px 0 40px rgba(60, 84, 60, 0.15);
   height: 100%;
   max-width: 520px;
   overflow-y: auto;

@@ -42,27 +42,27 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #4d6558;
+  color: #4d654d;
 }
 .shop-hero .eyebrow {
-  color: #718078;
+  color: #718071;
 }
 
 .shop-hero h1 {
-  color: #4d6558;
+  color: #4d654d;
 }
 
 .shop-hero-description {
-  color: #64736b;
+  color: #647364;
 }
 
 .shop-circle-link {
-  border-color: rgba(77, 101, 88, 0.28);
-  color: #3f5147;
+  border-color: rgba(77, 101, 77, 0.28);
+  color: #3f513f;
 }
 
 .shop-circle-link:hover {
-  background: rgba(102, 240, 148, 0.5);
+  background: rgba(146, 196, 146, 0.5);
 }
 
 .shop-circle-arrow {
@@ -92,7 +92,7 @@
   inset-inline-end: 9%;
   top: 3%;
 
-  background: linear-gradient(145deg, #78d0b3, #f4d0ca);
+  background: linear-gradient(145deg, #89bf89, #f4d0ca);
 }
 
 .hero-orb-two {
@@ -101,7 +101,7 @@
   inset-inline-start: 10%;
   bottom: 4%;
 
-  background: linear-gradient(145deg, #f0faef, #8bd99f);
+  background: linear-gradient(145deg, #f0faef, #9bc99b);
 }
 
 .hero-orb-three {
@@ -110,7 +110,7 @@
   inset-inline-end: 3%;
   bottom: 12%;
 
-  background: linear-gradient(145deg, #54a651, #a0e2ae);
+  background: linear-gradient(145deg, #659265, #aed4ae);
 }
 
 /* CATALOG */
@@ -193,7 +193,7 @@
 
   font-size: 13px;
   font-weight: 600;
-  color: #394533;
+  color: #334533;
 }
 
 .filter-option {
@@ -207,11 +207,11 @@
   cursor: pointer;
 
   font-size: 12px;
-  color: #657661;
+  color: #617661;
 }
 
 .filter-option input {
-  accent-color: #71ad59;
+  accent-color: #6d996d;
 }
 
 .filter-option small {
@@ -230,12 +230,12 @@
 }
 
 .filter-checkbox input {
-  accent-color: #78ad59;
+  accent-color: #6d996d;
 }
 
 .price-range {
   width: 100%;
-  accent-color: #7aad59;
+  accent-color: #6d996d;
 }
 
 .price-labels {
@@ -322,5 +322,5 @@
 .catalog-search-note {
   margin: 4px 0 0;
   font-size: 0.85rem;
-  color: #55645f;
+  color: #556455;
 }

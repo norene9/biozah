@@ -43,7 +43,7 @@
   justify-content: center;
   font-family: var(--font-display, "Playfair Display", serif);
   font-size: 4.5rem;
-  color: rgba(26, 61, 54, 0.35);
+  color: rgba(60, 84, 60, 0.35);
 }
 
 .detail-chip {
@@ -55,7 +55,7 @@
   background: rgba(255, 255, 255, 0.94);
   font-size: 0.8rem;
   font-weight: 600;
-  color: #1a3d36;
+  color: #3c543c;
 }
 
 .detail-copy {
@@ -68,14 +68,14 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #55645f;
+  color: #556455;
 }
 
 .detail-copy h1 {
   margin: 8px 0 0;
   font-size: clamp(2.25rem, 5vw, 3.5rem);
   line-height: 1.05;
-  color: #1a3d36;
+  color: #3c543c;
   text-wrap: balance;
 }
 
@@ -83,20 +83,27 @@
   margin: 14px 0 0;
   font-size: 1.25rem;
   font-weight: 600;
-  color: #1a3d36;
+  color: #3c543c;
+}
+
+.detail-copy .price-old {
+  margin-inline-end: 10px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: #8a948f;
 }
 
 .detail-copy .description {
   max-width: 56ch;
   margin: 20px 0 0;
-  color: #3f4c48;
+  color: #3f4c3f;
   line-height: 1.6;
 }
 
 .detail-copy .availability {
   margin: 16px 0 0;
   font-size: 0.9rem;
-  color: #55645f;
+  color: #556455;
 }
 
 .detail-copy .availability.is-low {

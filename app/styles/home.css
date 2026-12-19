@@ -1,7 +1,7 @@
 .home {
-  --home-ink: #1a3d36;
+  --home-ink: #3c543c;
   --home-cream: #f6f3ec;
-  --home-muted: #55645f;
+  --home-muted: #556455;
   --home-gutter: clamp(20px, 5vw, 48px);
   width: 100%;
   max-width: none;
@@ -25,14 +25,15 @@
   z-index: -2;
 }
 
+/* Anchor the photo's side so the pharmacist stays in frame on any screen width */
 .home-hero-img {
   object-fit: cover;
-  object-position: 72% 30%;
+  object-position: 100% 35%;
 }
 
-/* Mirror the photo in RTL so the empty side faces the headline */
+/* RTL uses its own image with the photo on the left (no mirroring: it would flip the logo) */
 [dir="rtl"] .home-hero-img {
-  transform: scaleX(-1);
+  object-position: 0% 35%;
 }
 
 /* Keeps the headline readable over any photo */
@@ -43,8 +44,8 @@
   z-index: -1;
   background: linear-gradient(
     90deg,
-    rgba(246, 243, 236, 0.94) 0%,
-    rgba(246, 243, 236, 0.72) 36%,
+    rgba(246, 243, 236, 0.75) 0%,
+    rgba(246, 243, 236, 0.45) 36%,
     rgba(246, 243, 236, 0) 68%
   );
 }
@@ -53,8 +54,8 @@
 [dir="rtl"] .home-hero::before {
   background: linear-gradient(
     270deg,
-    rgba(246, 243, 236, 0.94) 0%,
-    rgba(246, 243, 236, 0.72) 36%,
+    rgba(246, 243, 236, 0.75) 0%,
+    rgba(246, 243, 236, 0.45) 36%,
     rgba(246, 243, 236, 0) 68%
   );
 }
@@ -75,11 +76,79 @@
   margin-block: auto;
 }
 
+/* Frosted-glass box holding the brand story */
+.home-hero-card {
+  max-width: 600px;
+  padding: clamp(24px, 3.4vw, 40px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 28px;
+  background: rgba(246, 243, 236, 0.62);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  backdrop-filter: blur(16px) saturate(1.1);
+  box-shadow: 0 24px 60px rgba(60, 84, 60, 0.14);
+}
+
+.home-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  margin: 0 0 22px;
+  padding: 7px 16px;
+  border: 1px solid rgba(60, 84, 60, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  direction: ltr; /* the tag line is written in Latin letters in every language */
+}
+
+.home-hero-tag-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8fae6a;
+}
+
 .home-hero-copy h1 {
   margin: 0;
-  font-size: clamp(2.6rem, 6vw, 5rem);
-  line-height: 1.05;
+  color: var(--ink);
+  font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+  line-height: 1.2;
   text-wrap: balance;
+}
+
+.home-hero-copy p.home-hero-text {
+  max-width: none;
+  margin: 16px 0 26px;
+  font-size: clamp(0.92rem, 1.05vw, 1rem);
+  line-height: 1.7;
+  color: var(--home-muted);
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-hero-actions .button {
+  border-radius: 999px;
+  padding-inline: 26px;
+}
+
+.home-hero-secondary {
+  border: 1px solid rgba(60, 84, 60, 0.18);
+  background: #fff;
+  color: var(--ink);
+}
+
+.home-hero-secondary:hover {
+  background: #f3f1ea;
 }
 
 .home-hero-copy p {
@@ -101,7 +170,7 @@
 
 .home-hero-features li {
   padding: 12px 16px;
-  border: 1px solid rgba(26, 61, 54, 0.12);
+  border: 1px solid rgba(60, 84, 60, 0.12);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.6);
   -webkit-backdrop-filter: blur(8px);
@@ -175,7 +244,18 @@
 
 /* Phones: photo shows through at the bottom, text sits on a top wash */
 @media (max-width: 720px) {
-  .home-hero::before {
+  /* The small decorative note would cover the box's buttons on phones */
+  .home-hero .hero-art {
+    display: none;
+  }
+
+  .home-hero-tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
+  .home-hero::before,
+  [dir="rtl"] .home-hero::before {
     background: linear-gradient(
       180deg,
       rgba(246, 243, 236, 0.94) 0%,
@@ -185,7 +265,11 @@
   }
 
   .home-hero-img {
-    object-position: 68% center;
+    object-position: 82% center;
+  }
+
+  [dir="rtl"] .home-hero-img {
+    object-position: 18% center;
   }
 
   .home-hero-features span {
@@ -231,7 +315,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--home-ink);
+  background: var(--brand);
   color: #fff;
 }
 
@@ -292,7 +376,7 @@
   justify-content: center;
   font-family: var(--font-display, "Playfair Display", serif);
   font-size: 3rem;
-  color: rgba(26, 61, 54, 0.35);
+  color: rgba(60, 84, 60, 0.35);
 }
 
 .home-cat-name {

@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCart } from "@/components/cart-provider";
+import { formatPrice } from "@/lib/pricing";
 import { localePath } from "@/lib/i18n/locale-path";
 import { useLocale } from "@/lib/i18n/use-locale";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
@@ -91,11 +92,11 @@ export function CartClient({ dict }: { dict: Dictionary["cart"] }) {
 
                         <div className="cart-product-price-wrapper">
                           <span className="cart-product-price">
-                            {discountedPrice.toLocaleString()} {product.currency}
+                            {formatPrice(discountedPrice, product.currency)}
                           </span>
                           {hasDiscount && (
                             <span className="cart-product-original-price">
-                              {originalPrice.toLocaleString()} {product.currency}
+                              {formatPrice(originalPrice, product.currency)}
                             </span>
                           )}
                         </div>
@@ -149,13 +150,13 @@ export function CartClient({ dict }: { dict: Dictionary["cart"] }) {
             <div className="summary-lines">
               <div>
                 <span>{dict.subtotal}</span>
-                <span>{subtotal.toLocaleString()} DZD</span>
+                <span>{formatPrice(subtotal)}</span>
               </div>
 
               {totalDiscount > 0 && (
                 <div className="summary-discount-line">
                   <span>{dict.savings}</span>
-                  <span>-{totalDiscount.toLocaleString()} DZD</span>
+                  <span>{formatPrice(totalDiscount, "DZD", "-")}</span>
                 </div>
               )}
 
@@ -163,7 +164,7 @@ export function CartClient({ dict }: { dict: Dictionary["cart"] }) {
 
             <div className="summary-total">
               <span>{dict.total}</span>
-              <strong>{total.toLocaleString()} DZD</strong>
+              <strong>{formatPrice(total)}</strong>
             </div>
 
             <Link href={localePath(locale, "/checkout")} className="checkout-button">

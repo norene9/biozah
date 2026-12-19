@@ -8,7 +8,7 @@
   min-height: clamp(260px, 34vh, 420px);
   display: flex;
   align-items: flex-end;
-  color: #1a3d36;
+  color: #3c543c;
   background: #f6f3ec;
 }
 
@@ -41,7 +41,7 @@
   display: inline-block;
   margin-bottom: 12px;
   font-size: 0.85rem;
-  color: #55645f;
+  color: #556455;
   text-decoration: none;
 }
 
@@ -58,14 +58,14 @@
 .category-hero-content p {
   max-width: 60ch;
   margin: 10px 0 0;
-  color: #55645f;
+  color: #556455;
 }
 
 .category-count {
   margin-top: 14px !important;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #1a3d36 !important;
+  color: #3c543c !important;
 }
 
 .category-product-grid {

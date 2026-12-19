@@ -1,12 +1,12 @@
 .pcard {
-  --pcard-ink: #1a3d36;
-  --pcard-muted: #55645f;
+  --pcard-ink: #3c543c;
+  --pcard-muted: #556455;
   --pcard-tint: #eef2ee;
   display: flex;
   flex-direction: column;
   min-width: 0;
   padding: 8px;
-  border: 1px solid rgba(26, 61, 54, 0.1);
+  border: 1px solid rgba(60, 84, 60, 0.1);
   border-radius: 16px;
   background: #fff;
   color: var(--pcard-ink);
@@ -34,7 +34,7 @@
   justify-content: center;
   font-family: var(--font-display, "Playfair Display", serif);
   font-size: 3rem;
-  color: rgba(26, 61, 54, 0.35);
+  color: rgba(60, 84, 60, 0.35);
 }
 
 .pcard-chip {
@@ -93,7 +93,7 @@
   padding: 0 14px;
   border: 0;
   border-radius: 8px;
-  background: var(--pcard-ink);
+  background: var(--brand);
   color: #fff;
   font: inherit;
   font-size: 0.8125rem;
@@ -104,12 +104,12 @@
 }
 
 .pcard-add[data-added] {
-  background: #2f7a5f;
+  background: #456445;
 }
 
 .pcard-add:disabled {
   background: #cfd6d3;
-  color: #5c6b66;
+  color: #5c6b5c;
   cursor: not-allowed;
 }
 
@@ -126,7 +126,7 @@
   }
 
   .pcard-add:not(:disabled):hover {
-    background: #12302a;
+    background: #4f674e;
   }
 }
 
@@ -178,7 +178,7 @@
   display: inline-flex;
   align-items: center;
   height: 36px;
-  border: 1px solid rgba(26, 61, 54, 0.2);
+  border: 1px solid rgba(60, 84, 60, 0.2);
   border-radius: 8px;
 }
 
@@ -237,6 +237,7 @@
 }
 
 .pcard-old-price {
+  margin-inline-end: 8px;
   font-size: 0.82rem;
   font-weight: 400;
   color: #8a948f;

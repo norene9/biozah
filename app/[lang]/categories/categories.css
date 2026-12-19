@@ -21,21 +21,21 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #55645f;
+  color: #556455;
 }
 
 .page-intro h1 {
   margin: 6px 0 0;
   font-size: clamp(2.25rem, 6vw, 4.25rem);
   line-height: 1.05;
-  color: #1a3d36;
+  color: #3c543c;
   text-wrap: balance;
 }
 
 .page-intro > p:last-child {
   max-width: 60ch;
   margin: 14px 0 0;
-  color: #55645f;
+  color: #556455;
   font-size: 1rem;
 }
 
@@ -81,7 +81,7 @@
   justify-content: center;
   font-family: var(--font-display, "Playfair Display", serif);
   font-size: 4rem;
-  color: rgba(26, 61, 54, 0.35);
+  color: rgba(60, 84, 60, 0.35);
 }
 
 .category-tile-overlay {
@@ -114,12 +114,12 @@
 
 .catalog-empty {
   padding: 40px 0;
-  color: #55645f;
+  color: #556455;
   text-align: center;
 }
 
 .category-tile:focus-visible {
-  outline: 2px solid #1a3d36;
+  outline: 2px solid #3c543c;
   outline-offset: 3px;
 }
 

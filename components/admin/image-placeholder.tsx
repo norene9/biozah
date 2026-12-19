@@ -1,4 +1,4 @@
-const PALETTE = ["#EAD9C8", "#CFE3DA", "#F3D5D0", "#D9E6E1", "#E6DFF2"];
+const PALETTE = ["#EAD9C8", "#cfe3cf", "#F3D5D0", "#d9e6d9", "#E6DFF2"];
 
 function toneFor(seed: string) {
   let hash = 0;

@@ -46,7 +46,7 @@
 }
 .storefront .hero-art {
   background:
-    linear-gradient(145deg, rgba(208, 225, 201, 0.15), rgba(49, 94, 80, 0.3)),
+    linear-gradient(145deg, rgba(201, 225, 201, 0.15), rgba(59, 84, 59, 0.3)),
       center/cover;
   min-height: 560px;
   order: 0;

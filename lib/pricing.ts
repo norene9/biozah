@@ -16,6 +16,15 @@ export function hasDiscount(product: Pick<Product, "discount_percent">): boolean
   return discountPercent(product) > 0;
 }
 
+/**
+ * "1,900 DA" as one left-to-right unit. The invisible isolate marks (U+2066 … U+2069) stop
+ * Arabic (right-to-left) text from splitting the number from its currency ("DA1,900").
+ * Works in JSX text and in plain strings such as <option> labels.
+ */
+export function formatPrice(amount: number, currency = "DZD", sign = ""): string {
+  return `⁦${sign}${(Number(amount) || 0).toLocaleString("en-US")} ${currency}⁩`;
+}
+
 /** The price the customer actually pays for one unit. */
 export function finalPrice(product: Priced): number {
   const pct = discountPercent(product);

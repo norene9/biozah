@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { formatPrice } from "@/lib/pricing";
 import type { StoredOrder } from "@/types/store";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 
@@ -32,7 +33,7 @@ function statusLabel(dict: OrdersDict, status: string) {
 }
 
 function money(value: number, currency = "DZD") {
-  return `${(value || 0).toLocaleString("en-US")} ${currency}`;
+  return formatPrice(value, currency);
 }
 
 export function OrderDetailModal({

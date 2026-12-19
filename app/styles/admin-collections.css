@@ -20,7 +20,7 @@
 
 .collection-card-image {
     aspect-ratio: 4/5;
-    background: linear-gradient(145deg, #edf4ef, #d8e7c9);
+    background: linear-gradient(145deg, #edf4ef, #cce4cc);
     border-radius: 12px 12px 0 0;
     display: flex;
     flex: none;
@@ -103,7 +103,7 @@
 .collection-menu-popover {
     background: var(--cream);
     border: 1px solid var(--line);
-    box-shadow: 0 12px 25px rgba(24, 60, 53, .16);
+    box-shadow: 0 12px 25px rgba(60, 84, 60, .16);
     display: flex;
     flex-direction: column;
     min-width: 160px;

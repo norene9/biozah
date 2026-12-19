@@ -15,7 +15,7 @@
   width: 100%;
 }
 .quick-collection button {
-  background: var(--ink);
+  background: var(--brand);
   border: 0;
   color: #fff;
   min-width: 44px;

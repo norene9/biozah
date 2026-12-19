@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { formatPrice } from "@/lib/pricing";
 import { Fragment, useMemo, useState, useEffect } from "react";
 import { ProductEditor } from "@/app/[lang]/admin/products/product-editor";
 import type { Category, Product, StoredOrder } from "@/types/store";
@@ -27,7 +28,7 @@ function statusTone(status: string) {
 }
 
 function money(value: number, currency = "DZD") {
-  return `${value.toLocaleString("en-US")} ${currency}`;
+  return formatPrice(value, currency);
 }
 
 function stockPill(stock: number, dict: AdminDict) {

@@ -4,7 +4,7 @@ import { getCategories, getProducts, pickRandom } from "@/lib/store";
 import { ProductCard } from "@/components/product-card";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { localePath } from "@/lib/i18n/locale-path";
-import type { Locale } from "@/lib/i18n/config";
+import { rtlLocales, type Locale } from "@/lib/i18n/config";
 import "../styles/home.css";
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -19,7 +19,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <section className="home-hero">
         <div className="home-hero-media" aria-hidden="true">
           <Image
-            src="/images/hero.jpg"
+            // Two versions rather than a CSS mirror, so the logo on the coat never reads backwards:
+            // the photo sits on the side opposite the headline (left in Arabic, right otherwise).
+            src={rtlLocales.includes(locale) ? "/images/hero-rtl.jpg" : "/images/hero-ltr.jpg"}
             alt=""
             fill
             priority
@@ -28,16 +30,21 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           />
         </div>
         <div className="home-hero-inner">
-          <div className="home-hero-copy">
-            <h1>
-              {dict.home.heroTitle1}
-              <br />
-              {dict.home.heroTitle2}
-            </h1>
-            <p>{dict.home.heroSubtitle}</p>
-            <Link href={localePath(locale, "/products")} className="button button-dark">
-              {dict.home.exploreNow} <span aria-hidden="true">›</span>
-            </Link>
+          <div className="home-hero-copy home-hero-card">
+            <p className="home-hero-tag">
+              <span>{dict.home.heroTag}</span>
+              <span className="home-hero-tag-dot" aria-hidden="true" />
+            </p>
+            <h1>{dict.home.heroCardTitle}</h1>
+            <p className="home-hero-text">{dict.home.heroCardText}</p>
+            <div className="home-hero-actions">
+              <Link href={localePath(locale, "/products")} className="button button-dark">
+                {dict.home.exploreNow} <span aria-hidden="true">›</span>
+              </Link>
+              <Link href={localePath(locale, "/about")} className="button home-hero-secondary">
+                {dict.header.about}
+              </Link>
+            </div>
           </div>
 
           <ul className="home-hero-features">

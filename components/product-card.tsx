@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Product } from "@/types/store";
 import { getCategoryName } from "@/lib/store";
 import { AddToBagButton } from "./add-to-bag-button";
-import { discountPercent, finalPrice, hasDiscount } from "@/lib/pricing";
+import { discountPercent, finalPrice, formatPrice, hasDiscount } from "@/lib/pricing";
 import { localePath } from "@/lib/i18n/locale-path";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
@@ -58,12 +58,10 @@ export async function ProductCard({
           <p className="pcard-price">
             {onSale && (
               <s className="pcard-old-price">
-                {product.price.toLocaleString("en-US")} {product.currency}
+                {formatPrice(product.price, product.currency)}
               </s>
             )}
-            <span>
-              {finalPrice(product).toLocaleString("en-US")} {product.currency}
-            </span>
+            <span>{formatPrice(finalPrice(product), product.currency)}</span>
           </p>
           <AddToBagButton product={product} dict={dict} />
         </div>

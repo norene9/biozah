@@ -8,7 +8,7 @@
   width: min(1280px, calc(100% - 48px));
   margin: 0 auto;
   padding: 45px 0 100px;
-  color: #29372f;
+  color: #293729;
 }
 
 /* ---------- Hero ---------- */
@@ -21,7 +21,7 @@
 .checkout-eyebrow,
 .summary-eyebrow {
   margin: 0 0 16px;
-  color: #718078;
+  color: #718071;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -30,7 +30,7 @@
 
 .checkout-hero h1 {
   margin: 0;
-  color: #4d6558;
+  color: #4d654d;
   font-size: clamp(40px, 7vw, 88px);
   font-weight: 400;
   line-height: 0.95;
@@ -40,7 +40,7 @@
 .checkout-description {
   max-width: 420px;
   margin: 22px 0 0;
-  color: #718078;
+  color: #718071;
   font-size: 13px;
   line-height: 1.7;
 }
@@ -74,14 +74,14 @@
 }
 
 .form-section-heading span {
-  color: #8b9b92;
+  color: #8b9b8b;
   font-size: 10px;
   letter-spacing: 0.08em;
 }
 
 .form-section-heading h2 {
   margin: 0;
-  color: #3e5146;
+  color: #3e513e;
   font-size: 23px;
   font-weight: 400;
   letter-spacing: -0.025em;
@@ -99,7 +99,7 @@
   display: flex;
   flex-direction: column;
   gap: 9px;
-  color: #718078;
+  color: #718071;
   font-size: 10px;
   letter-spacing: 0.04em;
 }
@@ -113,7 +113,7 @@
   border: 1px solid #d8e2da;
   border-radius: 9px;
   background: #fbfcfa;
-  color: #29372f;
+  color: #293729;
   font-family: inherit;
   font-size: 13px;
   outline: none;
@@ -128,8 +128,8 @@
 .form-fields select {
   appearance: none;
   background-image:
-    linear-gradient(45deg, transparent 50%, #718078 50%),
-    linear-gradient(135deg, #718078 50%, transparent 50%);
+    linear-gradient(45deg, transparent 50%, #718071 50%),
+    linear-gradient(135deg, #718071 50%, transparent 50%);
   background-position:
     calc(100% - 17px) 50%,
     calc(100% - 12px) 50%;
@@ -140,7 +140,7 @@
 .form-fields input:focus,
 .form-fields textarea:focus,
 .form-fields select:focus {
-  border-color: #7c9583;
+  border-color: #7c957c;
   background: #ffffff;
 }
 
@@ -172,7 +172,7 @@
   padding: 0 20px;
   border: 0;
   border-radius: 27px;
-  background: #4f6859;
+  background: #4f684f;
   color: #fff;
   font-family: inherit;
   font-size: 12px;
@@ -189,7 +189,7 @@
 
 @media (hover: hover) {
   .place-order-button:hover:not(:disabled) {
-    background: #405649;
+    background: #405640;
     transform: translateY(-1px);
   }
 }
@@ -214,7 +214,7 @@
 
 .checkout-summary h2 {
   margin: 0 0 27px;
-  color: #3e5146;
+  color: #3e513e;
   font-size: 25px;
   font-weight: 400;
   letter-spacing: -0.03em;
@@ -256,14 +256,14 @@
 
 .checkout-product p {
   margin: 0 0 5px;
-  color: #3d4e44;
+  color: #3d4e3d;
   font-size: 11px;
   font-weight: 500;
   overflow-wrap: anywhere;
 }
 
 .checkout-product span {
-  color: #819087;
+  color: #819081;
   font-size: 10px;
 }
 
@@ -286,12 +286,12 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  color: #718078;
+  color: #718071;
   font-size: 11px;
 }
 
 .checkout-summary-lines .checkout-savings {
-  color: #2f7a5f;
+  color: #456445;
   font-weight: 600;
 }
 
@@ -301,7 +301,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 22px 0 5px;
-  color: #3e5146;
+  color: #3e513e;
   font-size: 13px;
 }
 
@@ -325,7 +325,7 @@
 
 .checkout-empty h1 {
   margin: 0;
-  color: #4d6558;
+  color: #4d654d;
   font-size: clamp(32px, 8vw, 50px);
   font-weight: 400;
   letter-spacing: -0.05em;
@@ -333,7 +333,7 @@
 
 .checkout-empty p {
   margin: 15px 0 28px;
-  color: #718078;
+  color: #718071;
   font-size: 13px;
 }
 
@@ -344,7 +344,7 @@
   gap: 30px;
   padding: 14px 20px;
   border-radius: 25px;
-  background: #4f6859;
+  background: #4f684f;
   color: #fff;
   text-decoration: none;
   font-size: 11px;

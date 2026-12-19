@@ -6,7 +6,7 @@
   display: flex;
   align-items: center;
   background: transparent;
-  color: #29372f;
+  color: #293729;
 }
 
 /* ---------- Logo ---------- */
@@ -16,7 +16,7 @@
   display: flex;
   align-items: center;
   text-decoration: none;
-  color: #29372f;
+  color: #293729;
 }
 
 .user-header .brand-name {
@@ -41,7 +41,7 @@
 .user-header .nav a {
   position: relative;
   padding: 26px 0;
-  color: #53635a;
+  color: #536353;
   text-decoration: none;
   font-size: 10px;
   font-weight: 400;
@@ -51,7 +51,7 @@
 
 .user-header .nav a:hover,
 .user-header .nav a.active {
-  color: #29372f;
+  color: #293729;
 }
 
 .user-header .nav a.active::after {
@@ -61,7 +61,7 @@
   right: 0;
   bottom: 19px;
   height: 1px;
-  background: #637c6c;
+  background: #637c63;
 }
 
 /* ---------- Right side ---------- */
@@ -81,17 +81,17 @@
   gap: 8px;
   height: 40px;
   padding: 0 16px;
-  border: 1px solid rgba(26, 61, 54, 0.15);
+  border: 1px solid rgba(60, 84, 60, 0.15);
   border-radius: 999px;
   background: transparent;
-  color: #1a3d36;
+  color: #3c543c;
   font-family: inherit;
   font-size: 0.9rem;
   cursor: pointer;
 }
 
 .search-button:hover {
-  color: #29372f;
+  color: #293729;
 }
 
 .search-form {
@@ -101,10 +101,10 @@
   width: 220px;
   height: 40px;
   padding: 0 12px;
-  border: 1px solid rgba(26, 61, 54, 0.25);
+  border: 1px solid rgba(60, 84, 60, 0.25);
   border-radius: 999px;
   background: #fff;
-  color: #1a3d36;
+  color: #3c543c;
 }
 
 .search-form input {
@@ -125,7 +125,7 @@
   height: 22px;
   border: 0;
   background: transparent;
-  color: #55645f;
+  color: #556455;
   font-size: 0.8rem;
   cursor: pointer;
 }
@@ -137,7 +137,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #29372f;
+  color: #293729;
   text-decoration: none;
   font-size: 10px;
 }
@@ -147,7 +147,7 @@
   display: inline-flex;
   width: 24px;
   height: 24px;
-  color: #29372f;
+  color: #293729;
 }
 
 .cart-icon svg {
@@ -167,7 +167,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: #29372f;
+  background: #293729;
   color: #fff;
   font-size: 9px;
   font-weight: 700;
@@ -199,7 +199,7 @@
   display: block;
   width: 18px;
   height: 1px;
-  background: #29372f;
+  background: #293729;
 }
 
 /* ---------- Responsive ---------- */
@@ -227,7 +227,7 @@
     gap: 0;
     background: #f4f7f3;
     border-radius: 14px;
-    box-shadow: 0 15px 35px rgba(41, 55, 47, 0.08);
+    box-shadow: 0 15px 35px rgba(41, 55, 41, 0.08);
     z-index: 20;
   }
 
