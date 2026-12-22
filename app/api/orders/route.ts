@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getProducts } from "@/lib/store";
+import { finalPrice } from "@/lib/pricing";
 import { createFirestoreOrder } from "@/lib/firestore";
 import { sendOrderConfirmation } from "@/lib/email/resend";
 import type { OrderInput } from "@/types/store";
@@ -82,9 +83,9 @@ export async function POST(request: Request) {
         throw new Error("One of the selected products is no longer available.");
 
       // Calculate discounted price per unit
-      const discountPercent = product.discount_percent && product.discount_percent > 0 ? product.discount_percent : 0;
-      const unitDiscount = product.price * (discountPercent / 100);
-      const effectiveUnitPrice = product.price - unitDiscount;
+      // Same rounded price the customer saw on the site (lib/pricing.ts)
+      const effectiveUnitPrice = finalPrice(product);
+      const unitDiscount = product.price - effectiveUnitPrice;
 
       // Track aggregate discount savings
       totalDiscount += unitDiscount * item.quantity;

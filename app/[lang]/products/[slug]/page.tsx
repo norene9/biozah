@@ -13,7 +13,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug, lang } = await params;
   const dict = await getDictionary(lang as Locale);
   const product = await getProductBySlug(slug);
-  if (!product) notFound();
+  if (!product || !product.active) notFound(); // hidden products can't be opened by link either
 
   const categoryName = await getCategoryName(product.category_id);
   const soldOut = product.stock <= 0;

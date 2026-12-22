@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCart } from "@/components/cart-provider";
-import { formatPrice } from "@/lib/pricing";
+import { discountBadge, finalPrice, formatPrice } from "@/lib/pricing";
 import { localePath } from "@/lib/i18n/locale-path";
 import { useLocale } from "@/lib/i18n/use-locale";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
@@ -13,11 +13,7 @@ export function CartClient({ dict }: { dict: Dictionary["cart"] }) {
 
     // Calculate total discount savings across all items based on discount_percent
     const totalDiscount = items.reduce((acc, { product, quantity }) => {
-      if (product.discount_percent && product.discount_percent > 0) {
-        const savingsPerUnit = product.price * (product.discount_percent / 100);
-        return acc + savingsPerUnit * quantity;
-      }
-      return acc;
+      return acc + (product.price - finalPrice(product)) * quantity;
     }, 0);
 
     const total = subtotal - totalDiscount;
@@ -62,14 +58,12 @@ export function CartClient({ dict }: { dict: Dictionary["cart"] }) {
 
             <div className="cart-items">
               {items.map(({ product, quantity }) => {
-                const discountPercent = product.discount_percent ?? 0;
+                const discountPercent = discountBadge(product);
                 const hasDiscount = discountPercent > 0;
 
                 // product.price is the original list price
                 const originalPrice = product.price;
-                const discountedPrice = hasDiscount
-                  ? originalPrice * (1 - discountPercent / 100)
-                  : originalPrice;
+                const discountedPrice = finalPrice(product);
 
                 return (
                   <article className="cart-item" key={product.id}>

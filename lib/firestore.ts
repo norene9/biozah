@@ -1,4 +1,5 @@
 import { FieldValue, getFirestore, Timestamp } from "firebase-admin/firestore";
+import { normalizePercent } from "@/lib/pricing";
 import { getFirebaseAdminApp } from "@/lib/firebase/admin";
 import { optimizedCloudinaryUrl } from "@/lib/cloudinary";
 import type { Category, Product, StoredOrder, StoredOrderItem } from "@/types/store";
@@ -43,7 +44,7 @@ function productFrom(id: string, data: FirebaseFirestore.DocumentData): Product 
     stock: Number(data.stock) || 0,
     active: data.active !== false,
     featured: data.featured === true,
-    discount_percent: Math.min(Math.max(Math.round(Number(data.discount_percent) || 0), 0), 99),
+    discount_percent: normalizePercent(data.discount_percent),
   };
 }
 

@@ -10,7 +10,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const { lang } = await params;
   const locale = lang as Locale;
   const dict = await getDictionary(locale);
-  const [categoryList, productList] = await Promise.all([getCategories(), getProducts()]);
+  const [categoryList, allProducts] = await Promise.all([getCategories(), getProducts()]);
+  const productList = allProducts.filter((product) => product.active); // hidden products never reach the store
   const featuredProducts = productList.filter((product) => product.featured);
   const hasFeatured = featuredProducts.length > 0;
   const displayedProducts = hasFeatured ? featuredProducts : pickRandom(productList, 8);

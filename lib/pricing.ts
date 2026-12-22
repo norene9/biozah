@@ -6,10 +6,21 @@ import type { Product } from "@/types/store";
 
 type Priced = Pick<Product, "price" | "discount_percent">;
 
-/** Whole-number percent off, clamped to 0–99. Missing/invalid values mean "no discount". */
-export function discountPercent(product: Pick<Product, "discount_percent">): number {
-  const pct = Math.round(Number(product.discount_percent) || 0);
+/** Rounds a percent to 4 decimals — enough to hit any exact sale price the admin types. */
+export function normalizePercent(value: unknown): number {
+  const pct = Math.round((Number(value) || 0) * 10000) / 10000;
   return Math.min(Math.max(pct, 0), 99);
+}
+
+/** Percent off (decimals allowed, e.g. 6.6667), clamped to 0–99. Missing/invalid values mean "no discount". */
+export function discountPercent(product: Pick<Product, "discount_percent">): number {
+  return normalizePercent(product.discount_percent);
+}
+
+/** Whole-number percent for badges ("-7%"); never shows "-0%" for a real discount. */
+export function discountBadge(product: Pick<Product, "discount_percent">): number {
+  const pct = discountPercent(product);
+  return pct > 0 ? Math.max(1, Math.round(pct)) : 0;
 }
 
 export function hasDiscount(product: Pick<Product, "discount_percent">): boolean {

@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { getCurrentAdmin } from "@/lib/firebase/server";
+import { normalizePercent } from "@/lib/pricing";
 import {
   createFirestoreProduct,
   deleteFirestoreProduct,
@@ -65,6 +67,7 @@ export async function POST(request: Request) {
     };
 
     await createFirestoreProduct(product);
+    revalidatePath("/", "layout"); // refresh the store now instead of after the 60 s cache
     return NextResponse.json({ ok: true, product });
   } catch {
     return NextResponse.json({ error: "Unable to create product right now." }, { status: 502 });
@@ -106,9 +109,12 @@ export async function PATCH(request: Request) {
 
   if (
     body.discount_percent !== undefined &&
-    (!Number.isInteger(body.discount_percent) || body.discount_percent < 0 || body.discount_percent > 99)
+    (typeof body.discount_percent !== "number" ||
+      !Number.isFinite(body.discount_percent) ||
+      body.discount_percent < 0 ||
+      body.discount_percent > 99)
   )
-    return NextResponse.json({ error: "Discount must be a whole number from 0 to 99." }, { status: 400 });
+    return NextResponse.json({ error: "Discount must be a number from 0 to 99." }, { status: 400 });
 
   // Only include fields that were actually sent — Firestore's Admin SDK rejects `undefined` values.
   const updates: Partial<Omit<Product, "id">> = { price, stock, active, featured };
@@ -122,10 +128,11 @@ export async function PATCH(request: Request) {
   if (body.category_id) updates.category_id = body.category_id;
   if (body.image_url !== undefined) updates.image_url = body.image_url;
   if (body.image_public_id !== undefined) updates.image_public_id = body.image_public_id;
-  if (body.discount_percent !== undefined) updates.discount_percent = body.discount_percent;
+  if (body.discount_percent !== undefined) updates.discount_percent = normalizePercent(body.discount_percent);
 
   try {
     await updateFirestoreProduct(productId, updates);
+    revalidatePath("/", "layout");
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "Unable to update this product." }, { status: 502 });
@@ -152,6 +159,7 @@ export async function DELETE(request: Request) {
     // Delete the product document from Firestore
     await deleteFirestoreProduct(productId);
 
+    revalidatePath("/", "layout");
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Product deletion error:", error);

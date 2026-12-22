@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Category, Product } from "@/types/store";
-import { finalPrice } from "@/lib/pricing";
+import { finalPrice, normalizePercent } from "@/lib/pricing";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 
 type UploadedImage = { url: string; publicId: string };
@@ -25,6 +25,38 @@ export function ProductEditor({
   const [categoryId, setCategoryId] = useState(product.category_id);
   const [price, setPrice] = useState(String(product.price));
   const [discount, setDiscount] = useState(String(product.discount_percent ?? 0));
+  // The admin can type either the discount % or the new (sale) price; each one updates the other.
+  const [salePrice, setSalePrice] = useState(
+    String(finalPrice({ price: product.price, discount_percent: product.discount_percent ?? 0 })),
+  );
+
+  function salePriceFor(basePrice: string, pct: string) {
+    return String(finalPrice({ price: Number(basePrice) || 0, discount_percent: Number(pct) || 0 }));
+  }
+
+  function changePrice(value: string) {
+    setPrice(value);
+    setSalePrice(salePriceFor(value, discount));
+  }
+
+  function changeDiscount(value: string) {
+    setDiscount(value);
+    setSalePrice(salePriceFor(price, value));
+  }
+
+  function changeSalePrice(value: string) {
+    setSalePrice(value);
+    const base = Number(price) || 0;
+    const sale = Number(value);
+    if (!base || value === "" || !Number.isFinite(sale)) return;
+    // Exact percent (decimals allowed). Use the shortest form — 2 decimals when that
+    // already gives the typed price, otherwise 4 — so 1500 → 1400 becomes 6.67%, not 7%.
+    const exact = (1 - sale / base) * 100;
+    const short = Math.min(Math.max(Math.round(exact * 100) / 100, 0), 99);
+    const pct =
+      finalPrice({ price: base, discount_percent: short }) === Math.round(sale) ? short : normalizePercent(exact);
+    setDiscount(String(pct));
+  }
   const [stock, setStock] = useState(String(product.stock));
   const [active, setActive] = useState(product.active);
   const [featured, setFeatured] = useState(product.featured);
@@ -79,7 +111,7 @@ export function ProductEditor({
       description,
       category_id: categoryId,
       price: Number(price),
-      discount_percent: Math.min(Math.max(Math.round(Number(discount) || 0), 0), 99),
+      discount_percent: normalizePercent(discount),
       stock: Number(stock),
       active,
       featured,
@@ -159,7 +191,7 @@ export function ProductEditor({
               type="number"
               min="0"
               value={price}
-              onChange={(event) => setPrice(event.target.value)}
+              onChange={(event) => changePrice(event.target.value)}
             />
           </label>
           <label>
@@ -180,17 +212,20 @@ export function ProductEditor({
               type="number"
               min="0"
               max="99"
-              step="1"
+              step="any"
               value={discount}
-              onChange={(event) => setDiscount(event.target.value)}
+              onChange={(event) => changeDiscount(event.target.value)}
             />
           </label>
           <label>
             {dict.customerPays}
             <input
-              readOnly
-              tabIndex={-1}
-              value={`${finalPrice({ price: Number(price) || 0, discount_percent: Number(discount) || 0 }).toLocaleString("en-US")} ${product.currency}`}
+              type="number"
+              min="0"
+              step="1"
+              value={salePrice}
+              onChange={(event) => changeSalePrice(event.target.value)}
+              onBlur={() => setSalePrice(salePriceFor(price, discount))}
             />
           </label>
         </div>

@@ -142,7 +142,7 @@
     "uploadFirst": "Upload a Cloudinary image first.",
     "createProductError": "Unable to create product.",
     "discountPercent": "Discount (%)",
-    "customerPays": "Customer pays",
+    "customerPays": "New price (customer pays)",
     "saveClose": "Save & close",
     "yourAccount": "Your account",
     "accountSub": "Admin sign-in email and password.",

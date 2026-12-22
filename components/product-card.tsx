@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Product } from "@/types/store";
 import { getCategoryName } from "@/lib/store";
 import { AddToBagButton } from "./add-to-bag-button";
-import { discountPercent, finalPrice, formatPrice, hasDiscount } from "@/lib/pricing";
+import { discountBadge, finalPrice, formatPrice, hasDiscount } from "@/lib/pricing";
 import { localePath } from "@/lib/i18n/locale-path";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
@@ -42,7 +42,7 @@ export async function ProductCard({
             {product.name.charAt(0).toUpperCase()}
           </span>
         )}
-        {onSale && !soldOut && <span className="pcard-chip pcard-chip--sale">-{discountPercent(product)}%</span>}
+        {onSale && !soldOut && <span className="pcard-chip pcard-chip--sale">-{discountBadge(product)}%</span>}
         {soldOut && <span className="pcard-chip">{dict.soldOut}</span>}
         {lowStock && <span className="pcard-chip pcard-chip--warn">{dict.onlyLeft.replace("{count}", String(product.stock))}</span>}
       </Link>
